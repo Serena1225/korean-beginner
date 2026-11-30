@@ -1,0 +1,3257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-OS Hangul Pop! (Level 1)</title>
+
+  <!-- Playful Rounded Fonts: Nunito + Jua + Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Nunito"', '"Noto Sans KR"', 'system-ui', '-apple-system', 'sans-serif'],
+            kr: ['"Jua"', '"Noto Sans KR"', 'sans-serif'],
+            krbold: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            skybg: '#F7FAFC',
+            duo: {
+              green: '#58CC02',
+              greenDark: '#46A302',
+              greenLight: '#E5F9D5',
+              blue: '#1CB0F6',
+              blueDark: '#1899D6',
+              blueLight: '#E1F5FE',
+              yellow: '#FFC800',
+              yellowDark: '#E5B400',
+              yellowLight: '#FFF8D6',
+              pink: '#FF6B9D',
+              pinkDark: '#E04F82',
+              pinkLight: '#FFE6EF',
+              purple: '#CE82FF',
+              purpleDark: '#A55EEA',
+              purpleLight: '#F4E6FF',
+              orange: '#FF9600',
+              orangeDark: '#D97706',
+              orangeLight: '#FFF0D6',
+              red: '#FF4B4B',
+              redDark: '#D63333',
+              redLight: '#FFE5E5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F7FAFC;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(28, 176, 246, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 88% 14%, rgba(88, 204, 2, 0.09) 0%, transparent 30%),
+        radial-gradient(circle at 82% 85%, rgba(255, 107, 157, 0.08) 0%, transparent 34%);
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Tactile Duolingo-style Chunky 3D Buttons */
+    .btn-3d {
+      transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1), border-bottom-width 0.08s ease, filter 0.12s ease;
+      user-select: none;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn-green {
+      background-color: #58CC02;
+      color: #FFFFFF;
+      border: 2px solid #46A302;
+      border-bottom: 5px solid #46A302;
+    }
+    .btn-green:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-green:active:not(:disabled) { border-bottom-width: 2px; }
+
+    .btn-blue {
+      background-color: #1CB0F6;
+      color: #FFFFFF;
+      border: 2px solid #1899D6;
+      border-bottom: 5px solid #1899D6;
+    }
+    .btn-blue:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-blue:active:not(:disabled) { border-bottom-width: 2px; }
+
+    .btn-orange {
+      background-color: #FF9600;
+      color: #FFFFFF;
+      border: 2px solid #D97706;
+      border-bottom: 5px solid #D97706;
+    }
+    .btn-orange:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-orange:active:not(:disabled) { border-bottom-width: 2px; }
+
+    .btn-red {
+      background-color: #FF4B4B;
+      color: #FFFFFF;
+      border: 2px solid #D63333;
+      border-bottom: 5px solid #D63333;
+    }
+    .btn-red:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-red:active:not(:disabled) { border-bottom-width: 2px; }
+
+    .btn-purple {
+      background-color: #CE82FF;
+      color: #FFFFFF;
+      border: 2px solid #A55EEA;
+      border-bottom: 5px solid #A55EEA;
+    }
+    .btn-purple:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-purple:active:not(:disabled) { border-bottom-width: 2px; }
+
+    .btn-yellow {
+      background-color: #FFC800;
+      color: #422006;
+      border: 2px solid #E5B400;
+      border-bottom: 5px solid #E5B400;
+    }
+    .btn-yellow:hover:not(:disabled) { filter: brightness(1.04); }
+    .btn-yellow:active:not(:disabled) { border-bottom-width: 2px; }
+
+    .btn-pink {
+      background-color: #FF6B9D;
+      color: #FFFFFF;
+      border: 2px solid #E04F82;
+      border-bottom: 5px solid #E04F82;
+    }
+    .btn-pink:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-pink:active:not(:disabled) { border-bottom-width: 2px; }
+
+    .btn-white {
+      background-color: #FFFFFF;
+      color: #334155;
+      border: 2px solid #E2E8F0;
+      border-bottom: 5px solid #CBD5E1;
+    }
+    .btn-white:hover:not(:disabled) { background-color: #F8FAFC; }
+    .btn-white:active:not(:disabled) { border-bottom-width: 2px; }
+
+    /* Smooth SVG Morphing for MoMo */
+    .momo-smooth {
+      transition: all 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes momoFloat {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      50% { transform: translateY(-6px) scale(1.015, 0.985); }
+    }
+    @keyframes momoSquish {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.13, 0.88); }
+      65% { transform: scale(0.94, 1.07); }
+      100% { transform: scale(1, 1); }
+    }
+    @keyframes momoTenseShake {
+      0%, 100% { transform: translateX(0) scale(1); }
+      15% { transform: translateX(-6px) scale(0.95, 1.05); }
+      30% { transform: translateX(6px) scale(1.05, 0.95); }
+      45% { transform: translateX(-5px) scale(0.96, 1.04); }
+      60% { transform: translateX(5px) scale(1.04, 0.96); }
+      75% { transform: translateX(-3px); }
+    }
+    @keyframes momoPuff {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.16, 1.08); }
+      70% { transform: scale(0.93, 1.04); }
+      100% { transform: scale(1); }
+    }
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    @keyframes cordBuzz {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+    @keyframes xpFloatUp {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
+      20% { opacity: 1; transform: translate(-50%, -8px) scale(1.12); }
+      80% { opacity: 1; transform: translate(-50%, -44px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -62px) scale(0.9); }
+    }
+    @keyframes orbLeftFly {
+      0% { transform: translate(-90px, 0) scale(0.9); opacity: 1; }
+      75% { transform: translate(-6px, 0) scale(1.15); opacity: 1; }
+      100% { transform: translate(0, 0) scale(0.2); opacity: 0; }
+    }
+    @keyframes orbRightFly {
+      0% { transform: translate(90px, 0) scale(0.9); opacity: 1; }
+      75% { transform: translate(6px, 0) scale(1.15); opacity: 1; }
+      100% { transform: translate(0, 0) scale(0.2); opacity: 0; }
+    }
+    @keyframes fusionBurst {
+      0% { transform: scale(0.35); opacity: 0; }
+      55% { transform: scale(1.18); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes magnetSnap {
+      0% { transform: translateY(28px) scale(0.85); opacity: 0.4; }
+      60% { transform: translateY(-4px) scale(1.08); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes bonkOut {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      40% { transform: scale(1.3) rotate(22deg) translate(10px, -16px); opacity: 0.9; }
+      100% { transform: scale(0.2) rotate(120deg) translate(46px, -55px); opacity: 0; }
+    }
+    @keyframes portalGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 200, 0, 0.65); }
+      50% { box-shadow: 0 0 0 10px rgba(255, 200, 0, 0); }
+    }
+    @keyframes airFlowStream {
+      0% { stroke-dashoffset: 36; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes airPuffBlast {
+      0% { transform: translateX(6px) scale(0.7); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateX(-22px) scale(1.18); opacity: 0; }
+    }
+
+    .momo-float { animation: momoFloat 3.2s ease-in-out infinite; }
+    .momo-squish { animation: momoSquish 0.42s ease-out; }
+    .momo-tense-shake { animation: momoTenseShake 0.44s ease-in-out; }
+    .momo-puff { animation: momoPuff 0.48s ease-out; }
+    .xray-air-flow {
+      stroke-dasharray: 10 8;
+      animation: airFlowStream 0.85s linear infinite;
+    }
+    .xray-air-fast {
+      stroke-dasharray: 12 6;
+      animation: airFlowStream 0.38s linear infinite;
+    }
+    .xray-puff-blast {
+      animation: airPuffBlast 0.75s ease-out infinite;
+    }
+    .momo-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: eyeBlink 4.6s infinite;
+    }
+    .xray-cord-buzz {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: cordBuzz 0.45s infinite ease-in-out;
+    }
+    .xp-float { animation: xpFloatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .orb-left { animation: orbLeftFly 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .orb-right { animation: orbRightFly 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .fusion-pop { animation: fusionBurst 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .magnet-snap { animation: magnetSnap 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .bonk-out { animation: bonkOut 0.55s ease-out forwards; }
+    .portal-pulse { animation: portalGlow 1.2s infinite; }
+
+    #neon-canvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-duo-yellowLight selection:text-slate-900">
+
+  <!-- ==================== TOP STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-slate-200">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-duo-green border-b-4 border-duo-greenDark text-white flex items-center justify-center font-kr text-2xl shadow-sm shrink-0">
+          한
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="ui-app-title" class="text-base sm:text-xl font-black tracking-tight text-slate-800 truncate">K-OS Hangul Pop!</h1>
+            <span id="ui-level-badge" class="px-2 py-0.5 text-[11px] font-black rounded-full bg-duo-greenLight text-duo-greenDark border border-duo-green/30 shrink-0">
+              LV.1
+            </span>
+          </div>
+          <p id="ui-app-subtitle" class="text-[11px] font-bold text-slate-400 truncate hidden sm:block">
+            Playful Korean alphabet lab with MoMo!
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: XP Pill + SFX Mute + 12-Language Selector -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- XP Star Counter -->
+        <div id="xp-pill" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-duo-yellowLight border-2 border-duo-yellow text-amber-900 font-black text-xs sm:text-sm shadow-xs">
+          <span class="text-base leading-none">⭐</span>
+          <span id="xp-count">0</span>
+          <span class="text-[10px] font-extrabold text-amber-700">XP</span>
+        </div>
+
+        <!-- SFX Mute Button -->
+        <button id="btn-sfx-toggle" onclick="toggleSfx()" title="Toggle Sound Effects"
+          class="btn-3d btn-white w-10 h-10 rounded-2xl flex items-center justify-center text-base shrink-0">
+          🔔
+        </button>
+
+        <!-- 12-Language Dropdown -->
+        <div class="flex items-center bg-white border-2 border-slate-200 border-b-4 rounded-2xl px-2 py-1.5 hover:border-duo-blue transition">
+          <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="Select Language"
+            class="bg-transparent text-xs sm:text-sm font-extrabold text-slate-700 focus:outline-none cursor-pointer max-w-[110px] sm:max-w-none">
+            <option value="en">🇺🇸 English</option>
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="vi">🇻🇳 Tiếng Việt</option>
+            <option value="bn">🇧🇩 বাংলা</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="mn">🇲🇳 Монгол</option>
+            <option value="my">🇲🇲 မြန်မာ</option>
+            <option value="ne">🇳🇵 नेपाली</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 5 CHUNKY GAMIFIED STEP PILLS ==================== -->
+    <div class="bg-skybg/90 border-t border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 overflow-x-auto no-scrollbar">
+        <nav id="stepper-nav" class="flex items-center justify-between gap-2 min-w-max sm:min-w-0" aria-label="Learning Steps">
+          <!-- Rendered dynamically -->
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating XP Layer -->
+  <div id="floating-xp-layer" class="fixed inset-0 pointer-events-none z-50"></div>
+
+  <!-- Toast Banner (No alert() ever!) -->
+  <div id="toast-container" class="fixed bottom-5 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+    <!-- Step Intro Card -->
+    <div class="bg-white rounded-3xl border-2 border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+      <div class="flex items-start gap-3">
+        <div id="step-icon-badge" class="w-12 h-12 rounded-2xl bg-duo-greenLight text-2xl flex items-center justify-center shrink-0 border-2 border-duo-green/30">
+          👄
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="step-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-duo-blue text-white">STEP 1 / 5</span>
+            <h2 id="step-heading" class="text-lg sm:text-xl font-black text-slate-800">Vowels</h2>
+          </div>
+          <p id="step-desc" class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">
+            Tap any vowel to see MoMo's mouth shape and hear standard Korean!
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+        <button id="btn-prev-top" onclick="goStep(state.step - 1)"
+          class="btn-3d btn-white px-3.5 py-2 rounded-2xl text-xs font-extrabold disabled:opacity-40 disabled:pointer-events-none">
+          ← <span class="ui-lbl-prev">Prev</span>
+        </button>
+        <button id="btn-next-top" onclick="goStep(state.step + 1)"
+          class="btn-3d btn-green px-4 py-2 rounded-2xl text-xs font-extrabold disabled:opacity-40 disabled:pointer-events-none">
+          <span class="ui-lbl-next">Next</span> →
+        </button>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- STEP 1 & STEP 2 SHARED: MOMO + SYNESTHESIA STAGE + CONTROLS      -->
+    <!-- ================================================================ -->
+    <section id="view-momo-steps" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- LEFT COLUMN: ADORABLE "MOMO" SOUND-CREATURE + X-RAY + PARTICLES -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-slate-200 p-5 flex flex-col justify-between shadow-xs relative overflow-hidden">
+          <div>
+            <!-- Top Bar: Mode Tag + X-Ray Toggle -->
+            <div class="flex items-center justify-between gap-2 mb-3 relative z-20">
+              <div class="flex items-center gap-2">
+                <span id="momo-badge-tag" class="px-3 py-1 rounded-full text-xs font-black bg-duo-greenLight text-duo-greenDark border border-duo-green/30">
+                  MoMo Sound-Jelly
+                </span>
+              </div>
+              <button id="btn-xray" onclick="toggleXRay()"
+                class="btn-3d btn-white px-3 py-1.5 rounded-2xl text-xs font-black flex items-center gap-1.5">
+                <span>🩻</span>
+                <span id="ui-xray-label">X-Ray Vision</span>
+              </button>
+            </div>
+
+            <!-- MoMo Stage with Synesthesia Particle Canvas -->
+            <div id="momo-stage" class="relative rounded-3xl bg-gradient-to-b from-sky-50 via-white to-lime-50 border-2 border-slate-200/80 h-64 flex items-center justify-center overflow-hidden">
+              <!-- Synesthesia Particle Canvas -->
+              <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+              <!-- X-Ray Top-Left Airflow Status Badge -->
+              <div id="xray-air-pill" class="hidden absolute top-2.5 left-3 z-30 px-2.5 py-1 rounded-full bg-sky-500/90 text-white text-[11px] font-black shadow-sm flex items-center gap-1">
+                <span>💨</span>
+                <span id="xray-air-text">Soft Air</span>
+              </div>
+
+              <!-- X-Ray Active Place Indicator Pill -->
+              <div id="xray-place-pill" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full bg-duo-blue text-white text-[11px] font-black shadow-sm whitespace-nowrap">
+                Back of Tongue (Velar)
+              </div>
+
+              <!-- NORMAL MODE: MoMo Front-Facing Cute Jelly SVG -->
+              <div id="momo-wrapper" class="relative z-10 momo-float">
+                <svg viewBox="0 0 240 220" class="w-56 h-52 select-none overflow-visible">
+                  <defs>
+                    <radialGradient id="momoJellyGrad" cx="38%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#B9F6CA" />
+                      <stop offset="55%" stop-color="#69E042" />
+                      <stop offset="100%" stop-color="#48B800" />
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Soft floor shadow -->
+                  <ellipse cx="120" cy="204" rx="64" ry="10" fill="#CBD5E1" opacity="0.45" />
+
+                  <!-- Cute Sprout Antenna -->
+                  <g id="momo-sprout" class="momo-smooth">
+                    <path d="M 120,42 Q 118,22 130,15" fill="none" stroke="#46A302" stroke-width="5" stroke-linecap="round" />
+                    <ellipse cx="137" cy="15" rx="13" ry="7" transform="rotate(-18 137 15)" fill="#58CC02" stroke="#46A302" stroke-width="2" />
+                    <ellipse cx="110" cy="22" rx="9" ry="5" transform="rotate(24 110 22)" fill="#89E219" stroke="#46A302" stroke-width="2" />
+                  </g>
+
+                  <!-- Squishy Round Jelly Body -->
+                  <path id="momo-body"
+                    d="M 120,40 C 176,40 206,78 206,128 C 206,174 176,196 120,196 C 64,196 34,174 34,128 C 34,78 64,40 120,40 Z"
+                    fill="url(#momoJellyGrad)" stroke="#46A302" stroke-width="4.5" class="momo-smooth" />
+
+                  <!-- Glossy Jelly Highlight -->
+                  <ellipse id="momo-gloss" cx="84" cy="72" rx="22" ry="11" transform="rotate(-26 84 72)" fill="#FFFFFF" opacity="0.45" />
+
+                  <!-- Cute Little Stubby Arms -->
+                  <ellipse cx="34" cy="138" rx="11" ry="8" transform="rotate(-20 34 138)" fill="#58CC02" stroke="#46A302" stroke-width="3.5" id="momo-arm-l" class="momo-smooth" />
+                  <ellipse cx="206" cy="138" rx="11" ry="8" transform="rotate(20 206 138)" fill="#58CC02" stroke="#46A302" stroke-width="3.5" id="momo-arm-r" class="momo-smooth" />
+
+                  <!-- Normal Face Layer -->
+                  <g id="momo-face-normal" class="momo-smooth">
+                    <!-- Big Glossy Eyes -->
+                    <g class="momo-eye">
+                      <circle cx="84" cy="108" r="14" fill="#1E293B" />
+                      <circle cx="79" cy="103" r="5" fill="#FFFFFF" />
+                      <circle cx="89" cy="112" r="2.3" fill="#FFFFFF" />
+                    </g>
+                    <g class="momo-eye">
+                      <circle cx="156" cy="108" r="14" fill="#1E293B" />
+                      <circle cx="151" cy="103" r="5" fill="#FFFFFF" />
+                      <circle cx="161" cy="112" r="2.3" fill="#FFFFFF" />
+                    </g>
+
+                    <!-- Rosy Cheeks (Puff up on Aspirated consonants!) -->
+                    <ellipse id="momo-cheek-l" cx="59" cy="128" rx="13" ry="8" fill="#FF6B9D" opacity="0.58" class="momo-smooth" />
+                    <ellipse id="momo-cheek-r" cx="181" cy="128" rx="13" ry="8" fill="#FF6B9D" opacity="0.58" class="momo-smooth" />
+
+                    <!-- Dynamic Morphing Mouth -->
+                    <g id="momo-mouth-group">
+                      <ellipse id="momo-mouth-outer" cx="120" cy="144" rx="22" ry="18" fill="#BE123C" stroke="#881337" stroke-width="3" class="momo-smooth" />
+                      <ellipse id="momo-mouth-tongue" cx="120" cy="153" rx="13" ry="7" fill="#FF85A1" class="momo-smooth" />
+                      <rect id="momo-mouth-teeth" x="103" y="132" width="34" height="6" rx="3" fill="#FFFFFF" opacity="0" class="momo-smooth" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- X-RAY MODE: Crystal-Clear Side-Profile Articulation & Animated Airflow SVG -->
+              <div id="momo-xray-wrapper" class="hidden relative z-10 w-full h-full flex items-center justify-center">
+                <svg viewBox="0 0 320 220" class="w-full h-full max-w-[320px] select-none overflow-visible">
+                  <defs>
+                    <linearGradient id="xrayHeadBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24" />
+                      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.42" />
+                    </linearGradient>
+                    <filter id="xrayGlow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="3" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Cute Side-Profile Head Silhouette (Facing LEFT) -->
+                  <path id="xray-head-silhouette"
+                    d="M 162,22 C 232,22 276,66 276,122 C 276,162 252,188 228,200 L 228,214 L 152,214 L 152,190 C 122,192 98,184 94,166 C 92,158 96,152 104,148 L 106,120 C 90,115 80,104 88,92 L 102,74 C 106,42 128,22 162,22 Z"
+                    fill="url(#xrayHeadBg)" stroke="#38BDF8" stroke-width="3" stroke-linejoin="round" />
+
+                  <!-- Cute Side Eye (So user immediately sees head faces LEFT) -->
+                  <circle cx="132" cy="70" r="6" fill="#E0F2FE" opacity="0.85" />
+                  <circle cx="130" cy="70" r="2.8" fill="#0369A1" />
+
+                  <!-- Nasal Cavity Passage (Highlights on Nasal consonants ㄴ, ㅁ) -->
+                  <path id="xray-nasal-cavity"
+                    d="M 96,98 C 118,86 164,84 202,98 C 214,104 220,116 218,132"
+                    fill="none" stroke="#7DD3FC" stroke-width="9" stroke-linecap="round" opacity="0.22" class="momo-smooth" />
+
+                  <!-- Hard & Soft Palate (Roof of Mouth) -->
+                  <path d="M 108,116 C 126,96 174,94 202,110 C 210,116 214,126 212,140"
+                    fill="none" stroke="#7DD3FC" stroke-width="4.5" stroke-linecap="round" filter="url(#xrayGlow)" />
+
+                  <!-- Upper & Lower Teeth -->
+                  <rect x="108" y="114" width="8" height="12" rx="2.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" />
+                  <rect id="xray-lower-teeth" x="110" y="150" width="8" height="11" rx="2.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" class="momo-smooth" />
+
+                  <!-- Dynamic Moving Upper & Lower Lips (Side-view!) -->
+                  <path id="xray-upper-lip" d="M 96,118 Q 106,112 110,122 Q 102,126 94,122 Z"
+                    fill="#FF6B9D" stroke="#F43F5E" stroke-width="2" class="momo-smooth" />
+                  <path id="xray-lower-lip" d="M 96,154 Q 106,150 110,158 Q 102,165 94,158 Z"
+                    fill="#FF6B9D" stroke="#F43F5E" stroke-width="2" class="momo-smooth" />
+
+                  <!-- Throat / Airway Wall -->
+                  <path d="M 218,136 L 218,208 M 192,166 L 192,208"
+                    fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.55" />
+
+                  <!-- Articulation Contact Point Glow Dots -->
+                  <circle id="xray-hl-bilabial" cx="100" cy="136" r="10" fill="#FF6B9D" opacity="0" class="momo-smooth" filter="url(#xrayGlow)" />
+                  <circle id="xray-hl-alveolar" cx="122" cy="109" r="10" fill="#FFC800" opacity="0" class="momo-smooth" filter="url(#xrayGlow)" />
+                  <circle id="xray-hl-palatal"  cx="158" cy="100" r="10" fill="#CE82FF" opacity="0" class="momo-smooth" filter="url(#xrayGlow)" />
+                  <circle id="xray-hl-velar"    cx="192" cy="107" r="10" fill="#FF9600" opacity="0" class="momo-smooth" filter="url(#xrayGlow)" />
+
+                  <!-- Expressive Animated Pink Tongue -->
+                  <path id="xray-tongue"
+                    d="M 118,158 C 140,148 172,146 196,154 L 196,178 L 118,178 Z"
+                    fill="#FF6B9D" stroke="#BE123C" stroke-width="3" stroke-linejoin="round" class="momo-smooth" />
+
+                  <!-- Vocal Cords in Throat -->
+                  <g id="xray-cords">
+                    <ellipse id="xray-cord-glow" cx="205" cy="186" rx="18" ry="10" fill="#FF4B4B" opacity="0.2" class="momo-smooth" />
+                    <path d="M 193,184 Q 205,178 217,184 M 193,189 Q 205,195 217,189" stroke="#FDA4AF" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <!-- ANIMATED ORAL AIRFLOW STREAM (Throat -> Mouth -> Out past Lips!) -->
+                  <g id="xray-oral-air-group">
+                    <path id="xray-air-stream"
+                      d="M 205,176 C 205,146 192,130 162,130 L 42,134"
+                      fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" class="xray-air-flow" />
+                    <path id="xray-air-head"
+                      d="M 54,125 L 38,134 L 54,143"
+                      fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- STRONG ASPIRATED WIND BLAST PUFFS (Visible on ㅋ, ㅌ, ㅍ, ㅊ) -->
+                  <g id="xray-blast-group" opacity="0">
+                    <path d="M 86,120 Q 52,110 18,116" fill="none" stroke="#FFC800" stroke-width="4.5" stroke-linecap="round" class="xray-puff-blast" />
+                    <path d="M 84,136 Q 48,136 10,136" fill="none" stroke="#FF9600" stroke-width="5.5" stroke-linecap="round" class="xray-puff-blast" />
+                    <path d="M 86,152 Q 52,162 18,156" fill="none" stroke="#FFC800" stroke-width="4.5" stroke-linecap="round" class="xray-puff-blast" />
+                  </g>
+
+                  <!-- NASAL AIRFLOW STREAM (Visible on ㄴ, ㅁ) -->
+                  <g id="xray-nasal-air-group" opacity="0">
+                    <path d="M 205,174 C 216,136 212,106 184,96 C 148,86 108,92 64,98"
+                      fill="none" stroke="#4ADE80" stroke-width="4.5" stroke-linecap="round" class="xray-air-flow" />
+                    <path d="M 75,90 L 60,99 L 76,106"
+                      fill="none" stroke="#4ADE80" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- TENSE BLOCK / ZERO AIR SPARK (Visible on ㄲ, ㄸ, ㅃ, ㅆ, ㅉ) -->
+                  <g id="xray-tense-block" opacity="0">
+                    <line x1="76" y1="122" x2="76" y2="150" stroke="#FF4B4B" stroke-width="5" stroke-linecap="round" />
+                    <text x="48" y="142" fill="#FFC800" font-size="22" font-weight="900">⚡</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- DEDICATED FRONT LIP SHAPE + SELECTED SOUND HERO STRIP -->
+            <div class="mt-3.5 grid grid-cols-12 gap-2.5 items-stretch">
+              <!-- Front-View Mouth / Lip Shape Diagram Card (Always Visible!) -->
+              <div class="col-span-5 bg-duo-pinkLight/55 rounded-2xl border-2 border-duo-pink/35 p-2.5 flex flex-col items-center justify-center relative">
+                <span id="ui-front-lip-label" class="text-[10px] font-black text-duo-pinkDark uppercase tracking-wide mb-1">👄 Mouth Shape</span>
+                <svg viewBox="0 0 140 84" class="w-full max-w-[128px] h-16 select-none overflow-visible">
+                  <!-- Soft Cheek Background -->
+                  <ellipse cx="70" cy="44" rx="54" ry="34" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="2" />
+                  <!-- Directional Guide Arrows (Wide ← → / Round ○ / Drop ↓) -->
+                  <g id="lip-guide-wide" opacity="0" class="momo-smooth">
+                    <path d="M 16,44 L 6,44 M 11,39 L 6,44 L 11,49" fill="none" stroke="#1CB0F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M 124,44 L 134,44 M 129,39 L 134,44 L 129,49" fill="none" stroke="#1CB0F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                  <g id="lip-guide-round" opacity="0" class="momo-smooth">
+                    <circle cx="70" cy="44" r="24" fill="none" stroke="#FF9600" stroke-width="2.2" stroke-dasharray="4 3" />
+                  </g>
+                  <g id="lip-guide-drop" opacity="0" class="momo-smooth">
+                    <path d="M 70,68 L 70,79 M 65,74 L 70,79 L 75,74" fill="none" stroke="#58CC02" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                  <!-- Outer Pink Lips -->
+                  <ellipse id="front-lip-outer" cx="70" cy="44" rx="30" ry="22" fill="#FB7185" stroke="#E11D48" stroke-width="2.5" class="momo-smooth" />
+                  <!-- Inner Mouth Opening -->
+                  <ellipse id="front-lip-inner" cx="70" cy="44" rx="22" ry="15" fill="#881337" class="momo-smooth" />
+                  <!-- Upper Teeth -->
+                  <rect id="front-lip-teeth" x="54" y="31" width="32" height="6" rx="2.5" fill="#FFFFFF" opacity="0.85" class="momo-smooth" />
+                  <!-- Inner Tongue -->
+                  <ellipse id="front-lip-tongue" cx="70" cy="52" rx="14" ry="6" fill="#FDA4AF" class="momo-smooth" />
+                  <!-- Closed-Lips Line (for ㅁ, ㅂ, ㅍ, ㅃ) -->
+                  <path id="front-lip-closed-line" d="M 42,44 Q 70,48 98,44" fill="none" stroke="#881337" stroke-width="3" stroke-linecap="round" opacity="0" class="momo-smooth" />
+                </svg>
+                <span id="front-lip-cue" class="text-[10px] font-black text-slate-600 mt-0.5 text-center leading-tight">Wide Open</span>
+              </div>
+
+              <!-- Selected Sound Hero + Audio Buttons -->
+              <div class="col-span-7 bg-skybg rounded-2xl border-2 border-slate-200 p-3 flex flex-col justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span id="momo-big-char" class="font-kr text-5xl text-duo-green leading-none">ㅏ</span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span id="momo-sound-pill" class="px-2.5 py-0.5 rounded-xl bg-duo-blue text-white font-kr text-base font-bold shadow-xs">🔊 아</span>
+                      <span id="momo-ipa-badge" class="text-xs font-extrabold text-slate-500">[a]</span>
+                    </div>
+                    <!-- Secondary Official Name Pill (Visible only on Step 2 Consonants) -->
+                    <div id="momo-cons-name-row" class="hidden flex items-center gap-1.5 mt-1">
+                      <span id="momo-cons-name-text" class="font-krbold text-xs font-bold text-slate-500">기역</span>
+                      <button onclick="speakConsonantName(state.s2Cons)"
+                        class="btn-3d btn-white px-2 py-0.5 rounded-lg text-[10px] font-black text-slate-600">
+                        🏷️ <span class="ui-lbl-letter-name">Name</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 1.0x & 0.7x Audio Buttons -->
+                <div class="flex gap-1.5">
+                  <button onclick="replayCurrentMomoSound(1.0)"
+                    class="btn-3d btn-green flex-1 py-1.5 rounded-xl text-xs font-black">
+                    🔊 1.0x
+                  </button>
+                  <button onclick="replayCurrentMomoSound(0.7)"
+                    class="btn-3d btn-blue flex-1 py-1.5 rounded-xl text-xs font-black">
+                    🐢 0.7x
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pronunciation Coach Tip Box -->
+          <div class="mt-3.5 p-3.5 rounded-2xl bg-duo-yellowLight/80 border-2 border-duo-yellow/50 flex items-start gap-2.5">
+            <span class="text-lg leading-none shrink-0 mt-0.5">💡</span>
+            <p id="momo-tip-text" class="text-xs sm:text-sm font-extrabold text-amber-950 leading-snug">
+              Open wide like "ah" in "father"! Tongue stays low and relaxed.
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: STEP 1 (VOWELS) OR STEP 2 (CONSONANTS) INTERACTIVE PANELS -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+
+          <!-- ========== PANEL STEP 1: VOWELS ========== -->
+          <div id="panel-step-1" class="bg-white rounded-3xl border-2 border-slate-200 p-5 space-y-5 shadow-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-4">
+              <!-- Basic vs Complex Tabs -->
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                  <button id="s1-tab-basic" onclick="switchVowelGroup('basic')"
+                    class="btn-3d btn-green px-4 py-2 rounded-2xl text-xs font-black">
+                    Basic (10)
+                  </button>
+                  <button id="s1-tab-compound" onclick="switchVowelGroup('compound')"
+                    class="btn-3d btn-white px-4 py-2 rounded-2xl text-xs font-black">
+                    Complex (11)
+                  </button>
+                </div>
+                <span id="ui-s1-tap-hint" class="text-xs font-extrabold text-slate-400">Tap any bubble!</span>
+              </div>
+
+              <!-- Vowel Bubbles Grid -->
+              <div id="s1-vowel-grid" class="grid grid-cols-5 gap-2.5"></div>
+            </div>
+
+            <!-- Tricky Twins Comparison Strip -->
+            <div class="pt-4 border-t-2 border-slate-100 space-y-2.5">
+              <h3 id="ui-s1-twins-title" class="text-xs sm:text-sm font-black text-slate-700 flex items-center gap-1.5">
+                <span>👯</span> <span>Tricky Twins — Tap back &amp; forth!</span>
+              </h3>
+              <div id="s1-twins-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+          </div>
+
+          <!-- ========== PANEL STEP 2: CONSONANTS (PURE 'ㅡ' SOUND) ========== -->
+          <div id="panel-step-2" class="hidden bg-white rounded-3xl border-2 border-slate-200 p-5 space-y-4 shadow-xs flex-1 flex flex-col justify-between">
+            <div class="space-y-4">
+              <!-- Basic 14 Consonants -->
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span id="ui-s2-basic-label" class="text-xs font-black text-slate-700">Basic Consonants (14) — Pure 'ㅡ' Sound!</span>
+                  <div class="flex items-center gap-1.5 text-[10px] font-black">
+                    <span class="px-2 py-0.5 rounded-full bg-duo-blueLight text-duo-blueDark ui-cat-plain">Plain</span>
+                    <span class="px-2 py-0.5 rounded-full bg-duo-orangeLight text-duo-orangeDark ui-cat-asp">Aspirated</span>
+                  </div>
+                </div>
+                <div id="s2-basic-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+              </div>
+
+              <!-- Double / Tense 5 Consonants -->
+              <div>
+                <span id="ui-s2-tense-label" class="block text-xs font-black text-duo-redDark mb-2">Double / Tense Consonants (5)</span>
+                <div id="s2-tense-grid" class="grid grid-cols-5 gap-2"></div>
+              </div>
+            </div>
+
+            <!-- 3-Way Power Meter -->
+            <div class="pt-4 border-t-2 border-slate-100 space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 id="ui-s2-triad-title" class="text-xs sm:text-sm font-black text-slate-800">
+                  ⚡ 3-Way Power Meter (Feel the Particles!)
+                </h3>
+                <div id="s2-triad-selector" class="flex items-center gap-1.5"></div>
+              </div>
+              <div id="s2-triad-cards" class="grid grid-cols-3 gap-2.5"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- STEP 3: JELLY FUSION LAB (C + V ONLY — NO BATCHIM YET!)          -->
+    <!-- ================================================================ -->
+    <section id="view-step-3" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- Left: Fusion Stage + Neon Trace -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-slate-200 p-5 flex flex-col justify-between shadow-xs">
+          <div>
+            <!-- Layout Type Badge + Neon Trace Controls -->
+            <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+              <span id="s3-layout-badge" class="px-3 py-1 rounded-full text-xs font-black bg-duo-purpleLight text-duo-purpleDark border border-duo-purple/40">
+                ↔ Horizontal (Side-by-Side)
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-neon-trace" onclick="toggleNeonTrace()"
+                  class="btn-3d btn-white px-3 py-1.5 rounded-2xl text-xs font-black">
+                  ✏️ <span id="ui-s3-trace-btn">Neon Trace</span>
+                </button>
+                <button id="btn-clear-neon" onclick="clearNeonCanvas()"
+                  class="hidden btn-3d btn-red px-2.5 py-1.5 rounded-2xl text-xs font-black">
+                  🧹 <span id="ui-s3-clear">Clear</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2-Slot Formula Strip (C + V = CV) -->
+            <div class="flex items-center justify-center gap-2 mb-3">
+              <button onclick="speakConsonantPure(state.s3Cho, 1.0); playSfx('pop');"
+                class="btn-3d bg-duo-blueLight border-2 border-duo-blue/40 border-b-4 rounded-2xl px-3.5 py-2 flex flex-col items-center min-w-[72px]">
+                <span class="ui-lbl-cons text-[10px] font-black text-duo-blueDark">Consonant</span>
+                <span id="s3-slot-c" class="font-kr text-3xl text-duo-blueDark leading-none mt-0.5">ㄱ</span>
+                <span id="s3-slot-c-sound" class="text-[10px] font-extrabold text-duo-blueDark/80">[그]</span>
+              </button>
+              <span class="text-xl font-black text-slate-400">+</span>
+              <button onclick="speakVowel(state.s3Jung, 1.0); playSfx('pop');"
+                class="btn-3d bg-duo-pinkLight border-2 border-duo-pink/40 border-b-4 rounded-2xl px-3.5 py-2 flex flex-col items-center min-w-[72px]">
+                <span class="ui-lbl-vowel text-[10px] font-black text-duo-pinkDark">Vowel</span>
+                <span id="s3-slot-v" class="font-kr text-3xl text-duo-pinkDark leading-none mt-0.5">ㅏ</span>
+                <span id="s3-slot-v-sound" class="text-[10px] font-extrabold text-duo-pinkDark/80">[아]</span>
+              </button>
+              <span class="text-xl font-black text-slate-400">=</span>
+              <button onclick="triggerFusionAnimation(true, this)"
+                class="btn-3d bg-duo-greenLight border-2 border-duo-green/40 border-b-4 rounded-2xl px-3.5 py-2 flex flex-col items-center min-w-[72px]">
+                <span class="ui-lbl-syllable text-[10px] font-black text-duo-greenDark">Fusion!</span>
+                <span id="s3-mini-res" class="font-kr text-3xl text-duo-greenDark leading-none mt-0.5">가</span>
+                <span class="text-[10px] font-extrabold text-duo-greenDark/80">✨</span>
+              </button>
+            </div>
+
+            <!-- Big Fusion Stage & Neon Tracing Canvas -->
+            <div id="s3-stage" class="relative h-56 rounded-3xl bg-gradient-to-b from-purple-50/70 via-white to-pink-50/70 border-2 border-slate-200 flex flex-col items-center justify-center overflow-hidden">
+              <!-- Trace Guide Crosshair -->
+              <div id="s3-trace-grid" class="hidden absolute inset-0 pointer-events-none">
+                <div class="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-slate-300/80"></div>
+                <div class="absolute inset-y-0 left-1/2 border-l-2 border-dashed border-slate-300/80"></div>
+              </div>
+              <!-- Colliding Orbs Animation Layer -->
+              <div id="s3-orb-layer" class="absolute inset-0 flex items-center justify-center pointer-events-none z-10"></div>
+              <!-- Big Result Syllable -->
+              <div id="s3-big-char" onclick="speakS3(1.0); playSfx('pop');"
+                class="font-kr text-[116px] leading-none text-slate-800 select-none cursor-pointer transition-opacity">가</div>
+              <span id="s3-roman" class="px-3 py-0.5 rounded-full bg-white/90 border border-slate-200 text-xs font-black text-slate-500 mt-1">[ga]</span>
+              <!-- Neon Rainbow Drawing Canvas -->
+              <canvas id="neon-canvas" class="hidden absolute inset-0 w-full h-full z-20"></canvas>
+            </div>
+          </div>
+
+          <div class="mt-4 flex gap-2">
+            <button onclick="speakS3(1.0); playSfx('pop');"
+              class="btn-3d btn-green flex-1 py-2.5 rounded-2xl text-xs sm:text-sm font-black">
+              🔊 <span class="ui-lbl-listen-normal">Listen (1.0x)</span>
+            </button>
+            <button onclick="speakS3(0.7); playSfx('pop');"
+              class="btn-3d btn-blue flex-1 py-2.5 rounded-2xl text-xs sm:text-sm font-black">
+              🐢 <span class="ui-lbl-listen-slow">Slow (0.7x)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Pick Consonant & Vowel -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-slate-200 p-5 space-y-5 shadow-xs">
+          <div>
+            <span id="ui-s3-pick-c" class="block text-xs font-black text-duo-blueDark mb-2">1. Tap a Consonant (Pure 'ㅡ' sound!)</span>
+            <div id="s3-cons-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+          </div>
+          <div class="pt-4 border-t-2 border-slate-100">
+            <span id="ui-s3-pick-v" class="block text-xs font-black text-duo-pinkDark mb-2">2. Tap a Vowel to Fuse! (Watch ↔ vs ↕)</span>
+            <div id="s3-vowel-grid" class="grid grid-cols-5 gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real C+V Korean Words Card -->
+      <div class="bg-white rounded-3xl border-2 border-slate-200 p-5 space-y-3 shadow-xs">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 id="ui-s3-words-title" class="text-sm sm:text-base font-black text-slate-800">
+            🌟 Real Korean Words (C + V Only!)
+          </h3>
+          <span class="ui-dict-note text-[11px] font-bold text-slate-400">
+            Verify official standard audio on NIKL / Naver Dictionary
+          </span>
+        </div>
+        <div id="s3-real-words" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- STEP 4: BATCHIM MAGNET & 7-SOUND PORTAL (받침 해금!)              -->
+    <!-- ================================================================ -->
+    <section id="view-step-4" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- Left: 3-Slot Magnet Syllable Preview -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-slate-200 p-5 flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+              <span id="ui-s4-unlocked-badge" class="px-3 py-1 rounded-full text-xs font-black bg-duo-yellowLight text-amber-900 border border-duo-yellow">
+                🧲 Batchim Magnet Unlocked!
+              </span>
+              <span id="s4-rep-pill" class="px-3 py-1 rounded-full text-xs font-black bg-duo-purple text-white">
+                🌀 Portal: [ㄴ]
+              </span>
+            </div>
+
+            <!-- C + V + Batchim Magnet Slots -->
+            <div class="rounded-3xl bg-gradient-to-b from-amber-50/70 via-white to-purple-50/70 border-2 border-slate-200 p-4 flex items-center justify-around gap-3">
+              <!-- Visual Slot Stack -->
+              <div class="flex flex-col items-center gap-2">
+                <div class="flex items-center gap-2">
+                  <div id="s4-slot-c" class="w-12 h-12 rounded-2xl bg-duo-blueLight border-2 border-duo-blue text-duo-blueDark font-kr text-2xl flex items-center justify-center">ㅎ</div>
+                  <div id="s4-slot-v" class="w-12 h-12 rounded-2xl bg-duo-pinkLight border-2 border-duo-pink text-duo-pinkDark font-kr text-2xl flex items-center justify-center">ㅏ</div>
+                </div>
+                <div class="text-xs font-black text-amber-600 leading-none">🧲 ↓</div>
+                <div id="s4-slot-b" class="w-24 h-12 rounded-2xl bg-duo-yellow border-2 border-b-4 border-duo-yellowDark text-amber-950 font-kr text-2xl flex items-center justify-center shadow-xs">ㄴ</div>
+              </div>
+
+              <!-- Big Resulting Syllable -->
+              <div class="flex flex-col items-center">
+                <div id="s4-big-char" onclick="speakS4(1.0); playSfx('pop');"
+                  class="font-kr text-[92px] leading-none text-slate-800 cursor-pointer select-none">한</div>
+                <span id="s4-roman" class="text-xs font-black text-slate-500 mt-1">[han]</span>
+                <span id="s4-sound-rule" class="mt-1 px-2.5 py-0.5 rounded-full bg-duo-purpleLight text-duo-purpleDark text-[11px] font-black">ㄴ → Portal [ㄴ]</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex gap-2">
+            <button onclick="speakS4(1.0)"
+              class="btn-3d btn-green flex-1 py-2.5 rounded-2xl text-xs sm:text-sm font-black">
+              🔊 <span class="ui-lbl-listen-normal">Listen (1.0x)</span>
+            </button>
+            <button onclick="speakS4(0.7)"
+              class="btn-3d btn-blue flex-1 py-2.5 rounded-2xl text-xs sm:text-sm font-black">
+              🐢 <span class="ui-lbl-listen-slow">Slow (0.7x)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Pick C, V, and Snap 27 Batchims -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-slate-200 p-5 space-y-4 shadow-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <span class="ui-lbl-cons block text-[11px] font-black text-duo-blueDark mb-1.5">Consonant</span>
+              <div id="s4-cons-row" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div>
+              <span class="ui-lbl-vowel block text-[11px] font-black text-duo-pinkDark mb-1.5">Vowel</span>
+              <div id="s4-vowel-row" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t-2 border-slate-100">
+            <span id="ui-s4-pick-b" class="block text-xs font-black text-amber-800 mb-2">🧲 Snap a Batchim Underneath (27 Final Consonants)</span>
+            <div id="s4-batchim-grid" class="grid grid-cols-7 sm:grid-cols-9 gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Representative Sound Portals -->
+      <div class="bg-white rounded-3xl border-2 border-slate-200 p-5 space-y-4 shadow-xs">
+        <div>
+          <h3 id="ui-s4-portal-title" class="text-sm sm:text-base font-black text-slate-800">
+            🌀 The 7-Sound Portal (All 27 Batchims Teleport Here!)
+          </h3>
+          <p id="ui-s4-portal-desc" class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">
+            At the bottom of a syllable, all 27 consonants simplify into just 7 closed sounds (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ)!
+          </p>
+        </div>
+
+        <!-- 7 Glowing Portal Badges -->
+        <div id="s4-portal-cards" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+
+        <!-- Active Portal Example Spotlight -->
+        <div class="p-4 rounded-3xl bg-skybg border-2 border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div id="s4-ex-rep" class="w-14 h-14 rounded-2xl bg-duo-purple border-b-4 border-duo-purpleDark text-white font-kr text-3xl flex items-center justify-center shrink-0">ㄷ</div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="s4-ex-word" class="font-kr text-3xl text-slate-800">꽃</span>
+                <span class="text-slate-400 font-black">→</span>
+                <span id="s4-ex-pron" class="font-kr text-3xl text-duo-greenDark">[꼳]</span>
+                <span id="s4-ex-meaning" class="px-2.5 py-0.5 rounded-full bg-white border-2 border-slate-200 text-xs font-black text-slate-700">Flower</span>
+              </div>
+              <p id="s4-ex-rule" class="text-xs font-bold text-slate-500 mt-1"></p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap justify-center">
+            <button onclick="speakS4Example()"
+              class="btn-3d btn-green px-3.5 py-2 rounded-2xl text-xs font-black">
+              🔊 <span class="ui-lbl-listen">Listen</span>
+            </button>
+            <a id="s4-ex-nikl" href="#" target="_blank" rel="noopener noreferrer"
+              class="btn-3d btn-white px-3 py-2 rounded-2xl text-xs font-black text-duo-blueDark">
+              📘 NIKL
+            </a>
+            <a id="s4-ex-naver" href="#" target="_blank" rel="noopener noreferrer"
+              class="btn-3d btn-white px-3 py-2 rounded-2xl text-xs font-black text-duo-greenDark">
+              📗 Naver
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- STEP 5: LIAISON TRAMPOLINE JUMP! (연음 트램펄린)                  -->
+    <!-- ================================================================ -->
+    <section id="view-step-5" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl border-2 border-slate-200 p-5 sm:p-6 space-y-5 shadow-xs">
+        <!-- Presets + Custom Word Input -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div id="s5-presets" class="flex flex-wrap gap-2"></div>
+
+          <form onsubmit="handleCustomLiaison(event)" class="flex items-center gap-2 shrink-0">
+            <input id="s5-custom-input" type="text" maxlength="4" placeholder="한국어 (2–4)"
+              class="w-40 px-3.5 py-2 rounded-2xl bg-skybg border-2 border-slate-200 font-kr text-base text-slate-800 focus:outline-none focus:border-duo-blue" />
+            <button type="submit" id="ui-s5-apply"
+              class="btn-3d btn-purple px-4 py-2 rounded-2xl text-xs font-black">
+              Try Word
+            </button>
+          </form>
+        </div>
+
+        <!-- Trampoline Stage -->
+        <div id="s5-stage-wrap" class="relative rounded-3xl bg-gradient-to-b from-sky-50 via-white to-amber-50/50 border-2 border-slate-200 p-5 sm:p-8 overflow-hidden">
+          <!-- Glowing Parabolic Arc SVG -->
+          <svg id="s5-arc-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+          <!-- Flying Batchim & Sparkle Layer -->
+          <div id="s5-fly-layer" class="absolute inset-0 pointer-events-none z-20"></div>
+
+          <!-- Chunky Syllable Cards -->
+          <div id="s5-cards-row" class="relative z-0 flex items-center justify-center flex-wrap gap-4 sm:gap-7 min-h-[195px]"></div>
+
+          <!-- Result & Controls Bar -->
+          <div class="mt-6 pt-5 border-t-2 border-slate-200/70 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 flex-wrap justify-center md:justify-start">
+              <span id="s5-orig-word" class="font-kr text-2xl sm:text-3xl text-slate-700">한국어</span>
+              <span class="text-slate-400 font-black text-xl">→</span>
+              <span id="s5-pron-word" class="font-kr text-3xl sm:text-4xl text-duo-greenDark">[한구거]</span>
+              <span id="s5-meaning-badge" class="px-3 py-1 rounded-full bg-white border-2 border-slate-200 text-xs font-black text-slate-700">Korean language</span>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap justify-center">
+              <button onclick="playTrampolineJump()"
+                class="btn-3d btn-orange px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black">
+                🚀 <span id="ui-s5-jump-btn">Jump &amp; Listen!</span>
+              </button>
+              <button onclick="speakLiaison(1.0)"
+                class="btn-3d btn-green px-3.5 py-2.5 rounded-2xl text-xs font-black">
+                🔊 1.0x
+              </button>
+              <button onclick="speakLiaison(0.7)"
+                class="btn-3d btn-blue px-3.5 py-2.5 rounded-2xl text-xs font-black">
+                🐢 0.7x
+              </button>
+              <a id="s5-nikl-link" href="#" target="_blank" rel="noopener noreferrer"
+                class="btn-3d btn-white px-3 py-2.5 rounded-2xl text-xs font-black text-duo-blueDark">
+                📘 NIKL
+              </a>
+              <a id="s5-naver-link" href="#" target="_blank" rel="noopener noreferrer"
+                class="btn-3d btn-white px-3 py-2.5 rounded-2xl text-xs font-black text-duo-greenDark">
+                📗 Naver
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Step Navigation -->
+    <div class="flex items-center justify-between pt-1 pb-8">
+      <button id="btn-prev-bottom" onclick="goStep(state.step - 1)"
+        class="btn-3d btn-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black disabled:opacity-40 disabled:pointer-events-none">
+        ← <span class="ui-lbl-prev">Previous</span>
+      </button>
+      <button id="btn-next-bottom" onclick="goStep(state.step + 1)"
+        class="btn-3d btn-green px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black disabled:opacity-40 disabled:pointer-events-none">
+        <span class="ui-lbl-next">Next Step</span> →
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* =====================================================================
+       1. 12-LANGUAGE LOCALIZATION (i18n) — Default: English
+       ===================================================================== */
+    const I18N = {
+      en: {
+        appTitle: 'K-OS Hangul Pop!', levelBadge: 'LV.1', subtitle: 'Playful Korean alphabet lab with MoMo!',
+        prev: 'Prev', next: 'Next Step', listen: 'Listen', listenNormal: 'Listen (1.0x)', listenSlow: 'Slow (0.7x)',
+        consonant: 'Consonant', vowel: 'Vowel', syllable: 'Fusion!', clear: 'Clear', trace: 'Neon Trace',
+        apply: 'Try Word', dictNote: 'Verify official standard audio on NIKL / Naver Dictionary',
+        xray: 'X-Ray Vision', plain: 'Plain', asp: 'Aspirated', tense: 'Tense', letterName: 'Name',
+        frontLip: '👄 Mouth Shape',
+        airSoft: 'Soft Air', airStrong: 'Strong Blast!', airZero: 'Zero Air ⚡', airNasal: 'Nose Air 👃',
+        lipCues: { wideOpen: 'Wide Open', dropJaw: 'Drop Jaw', roundSmall: 'Small Round ○', pucker: 'Kiss Pucker', flatWide: 'Flat Wide ← →', smile: 'Big Smile ← →', lipsClosed: 'Lips Closed', slightOpen: 'Relaxed Open' },
+        basicV: 'Basic (10)', complexV: 'Complex (11)', tapHint: 'Tap any bubble!',
+        twinsTitle: 'Tricky Twins — Tap back & forth!',
+        s2BasicLabel: "Basic Consonants (14) — Pure 'ㅡ' Sound!",
+        s2TenseLabel: 'Double / Tense Consonants (5)',
+        s2TriadTitle: '⚡ 3-Way Power Meter (Feel the Particles!)',
+        s3Horiz: '↔ Horizontal (Side-by-Side)', s3Vert: '↕ Vertical (Top-to-Bottom)',
+        s3PickC: "1. Tap a Consonant (Pure 'ㅡ' sound!)", s3PickV: '2. Tap a Vowel to Fuse! (Watch ↔ vs ↕)',
+        s3WordsTitle: '🌟 Real Korean Words (C + V Only!)',
+        s4Unlocked: '🧲 Batchim Magnet Unlocked!', s4PickB: '🧲 Snap a Batchim Underneath (27 Final Consonants)',
+        s4PortalTitle: '🌀 The 7-Sound Portal (All 27 Batchims Teleport Here!)',
+        s4PortalDesc: 'At the bottom of a syllable, all 27 consonants simplify into just 7 closed sounds (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ)!',
+        s5JumpBtn: 'Jump & Listen!',
+        s5NoLiaison: 'No liaison jump needed — pronounce each syllable clearly!',
+        s5Invalid: 'Please enter 2–4 Korean syllables (e.g., 한국어).',
+        steps: [
+          { short: 'Vowels', icon: '👄', title: 'Step 1 · Vowels (모음)', desc: "Tap any vowel bubble to see MoMo's mouth morph and hear standard Korean!" },
+          { short: 'Consonants', icon: '🫧', title: "Step 2 · Consonants — Pure 'ㅡ' Sound!", desc: "Tap a consonant to hear its pure sound (그, 느, 드...) and trigger synesthesia particles!" },
+          { short: 'Jelly Fusion', icon: '✨', title: 'Step 3 · Jelly Fusion Lab (C + V)', desc: 'Collide a Consonant + Vowel to fuse a syllable! Watch Horizontal (↔) vs Vertical (↕).' },
+          { short: 'Batchim', icon: '🧲', title: 'Step 4 · Batchim Magnet & 7-Sound Portal', desc: 'Snap a final consonant underneath and watch which of the 7 Sound Portals lights up!' },
+          { short: 'Trampoline', icon: '🚀', title: 'Step 5 · Liaison Trampoline Jump!', desc: "Watch the Batchim leap over and bonk the silent 'ㅇ' away into the next syllable!" }
+        ],
+        places: { bilabial: 'Both Lips', alveolar: 'Gum Ridge', palatal: 'Hard Palate', velar: 'Back of Tongue', glottal: 'Throat' },
+        vTips: {
+          'ㅏ': 'Open wide like "ah" in "father"! Tongue stays low and relaxed.',
+          'ㅑ': 'Glide smoothly from "y" into wide "ah" (ya).',
+          'ㅓ': 'Drop your jaw vertically with UNROUNDED lips ("uh" in "cup").',
+          'ㅕ': 'Glide from "y" into relaxed "uh" (yeo).',
+          'ㅗ': 'Round your lips into a tiny cute "o" circle!',
+          'ㅛ': 'Start with "y" and round your lips into "o" (yo).',
+          'ㅜ': 'Pucker your lips forward tightly like blowing a kiss ("oo").',
+          'ㅠ': 'Glide from "y" into puckered "oo" (yu).',
+          'ㅡ': 'Stretch lips wide in a flat smile with teeth close together — no lip rounding!',
+          'ㅣ': 'Big bright cheese smile! Like "ee" in "see".',
+          'ㅐ': 'Wide open mouth like "a" in "cat" (ae).',
+          'ㅔ': 'Slightly smaller opening like "e" in "bed" (e).',
+          'ㅒ': 'Glide "y" + "ae" (yae).', 'ㅖ': 'Glide "y" + "e" (ye).',
+          'ㅘ': 'Blend ㅗ (o) + ㅏ (a) quickly → "wa"!',
+          'ㅙ': 'Blend ㅗ + ㅐ → "wae".', 'ㅚ': 'Round lips and glide to "we".',
+          'ㅝ': 'Blend ㅜ (u) + ㅓ (eo) quickly → "wo"!',
+          'ㅞ': 'Blend ㅜ + ㅔ → "we".', 'ㅟ': 'Round lips then smile → "wi".',
+          'ㅢ': 'Glide flat ㅡ into smiling ㅣ → "ui".'
+        },
+        cTips: {
+          plain: '🫧 Plain: Relax your throat and float a soft bubble of air!',
+          asp: '💨 Aspirated: Puff your cheeks and blast a strong burst of wind!',
+          tense: '⚡ Tense: Squeeze tightly with almost ZERO air — electric & snappy!',
+          nasal: '🎵 Nasal/Liquid: Let the sound hum smoothly through your nose or tongue.',
+          ieung: '⭕ Silent Hero: ㅇ is SILENT at the start (으 = [eu]), and sounds like "ng" at the bottom (Batchim)!'
+        },
+        words: {
+          '아이': 'Child', '우유': 'Milk', '커피': 'Coffee', '버스': 'Bus', '사과': 'Apple', '바나나': 'Banana',
+          '부엌': 'Kitchen', '밖': 'Outside', '한국': 'Korea', '꽃': 'Flower', '물': 'Water', '밤': 'Night', '앞': 'Front', '공': 'Ball',
+          '한국어': 'Korean language', '밥을': 'Rice (obj.)', '옷이': 'Clothes (subj.)', '먹어요': 'Eat', '음악': 'Music', '할아버지': 'Grandfather'
+        }
+      },
+      ko: {
+        appTitle: 'K-OS 한글 팝!', levelBadge: '1급', subtitle: '모모와 함께하는 초감각 한글 놀이터!',
+        prev: '이전', next: '다음 단계', listen: '듣기', listenNormal: '듣기 (1.0x)', listenSlow: '천천히 (0.7x)',
+        consonant: '자음', vowel: '모음', syllable: '합체!', clear: '지우기', trace: '네온 필기',
+        apply: '적용', dictNote: '국립국어원·네이버 사전에서 표준어 발음을 바로 확인하세요',
+        xray: '엑스레이 투시', plain: '평음', asp: '격음', tense: '경음', letterName: '자음 이름',
+        frontLip: '👄 정면 입모양',
+        airSoft: '부드러운 공기', airStrong: '강한 바람 훅!', airZero: '공기 차단 ⚡', airNasal: '코로 울림 👃',
+        lipCues: { wideOpen: '크게 벌림', dropJaw: '턱 내림 ↓', roundSmall: '동그랗게 ○', pucker: '앞으로 쭉', flatWide: '옆으로 평평 ↔', smile: '환하게 웃기 ↔', lipsClosed: '두 입술 닫힘', slightOpen: '편하게 벌림' },
+        basicV: '기본 모음 (10)', complexV: '복합 모음 (11)', tapHint: '버블을 톡 눌러보세요!',
+        twinsTitle: '헷갈리는 쌍둥이 모음 — 번갈아 눌러보세요!',
+        s2BasicLabel: "기본 자음 (14) — 순수 'ㅡ' 음가 발음!",
+        s2TenseLabel: '쌍자음 / 경음 (5)',
+        s2TriadTitle: '⚡ 3단 파워 미터 (파티클로 소리 차이를 느껴보세요!)',
+        s3Horiz: '↔ 가로 결합 (나란히)', s3Vert: '↕ 세로 결합 (위·아래)',
+        s3PickC: "1. 자음 선택 (순수 'ㅡ' 발음!)", s3PickV: '2. 모음을 눌러 합체! (↔ vs ↕)',
+        s3WordsTitle: '🌟 실제 단어 만들기 (받침 없는 단어)',
+        s4Unlocked: '🧲 받침 자석 해금!', s4PickB: '🧲 아래에 붙일 받침 선택 (27개)',
+        s4PortalTitle: '🌀 7개 대표음 포털 (27개 받침이 여기로 쏙!)',
+        s4PortalDesc: '음절 끝에 오는 27개 받침은 모두 7개 대표음(ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ)으로 닫혀 발음됩니다!',
+        s5JumpBtn: '점프 & 듣기!',
+        s5NoLiaison: '연음 점프가 없는 단어예요 — 글자 그대로 읽어보세요!',
+        s5Invalid: '2~4글자 한글 단어를 입력해 주세요 (예: 한국어).',
+        steps: [
+          { short: '모음', icon: '👄', title: '1단계 · 모음 (Vowels)', desc: '모음을 누르면 모모의 입 모양이 바뀌고 표준 한국어 발음이 나옵니다!' },
+          { short: '자음', icon: '🫧', title: "2단계 · 자음 (순수 'ㅡ' 음가!)", desc: '자음을 누르면 기역이 아닌 순수 소리(그, 느, 드...)와 파티클이 터집니다!' },
+          { short: '젤리 합체', icon: '✨', title: '3단계 · 젤리 합체 랩 (자음+모음)', desc: '자음과 모음을 충돌시켜 글자를 합체해 보세요! 가로(↔)·세로(↕) 결합을 익힙니다.' },
+          { short: '받침 자석', icon: '🧲', title: '4단계 · 받침 자석 & 7대표음 포털', desc: '아래쪽에 받침을 착 붙이고 7개 대표음 포털 중 어디로 연결되는지 확인하세요!' },
+          { short: '연음 점프', icon: '🚀', title: '5단계 · 연음 트램펄린 점프!', desc: "받침이 점프해서 뒷글자 'ㅇ'을 튕겨내고 이동하는 연음 원리를 눈으로 확인하세요!" }
+        ],
+        places: { bilabial: '두 입술', alveolar: '윗잇몸', palatal: '입천장', velar: '혀뿌리', glottal: '목구멍' },
+        vTips: {
+          'ㅏ': '입을 자연스럽게 크게 벌리고 혀를 낮춰 "아" 하고 발음해요!',
+          'ㅑ': '짧은 "이"에서 "아"로 빠르게 이어서 "야"!',
+          'ㅓ': '입술을 동그랗게 말지 말고 턱만 아래로 내려 "어"!',
+          'ㅕ': '짧은 "이"에서 "어"로 부드럽게 이어서 "여"!',
+          'ㅗ': '입술을 동그랗고 작게 오므려 "오"!',
+          'ㅛ': '짧은 "이"에서 동그란 "오"로 이어서 "요"!',
+          'ㅜ': '입술을 앞으로 쭉 내밀어 뽀뽀하듯 "우"!',
+          'ㅠ': '짧은 "이"에서 내민 "우"로 이어서 "유"!',
+          'ㅡ': '입술을 옆으로 평평하게 당기고 위아래 치아를 살짝 붙여 "으"!',
+          'ㅣ': '환하게 웃듯 입꼬리를 옆으로 길게 당겨 "이"!',
+          'ㅐ': '입을 비교적 크게 벌려 "애"!', 'ㅔ': '"애"보다 입을 살짝 덜 벌려 "에"!',
+          'ㅒ': '짧은 "이"+"애" → "얘"!', 'ㅖ': '짧은 "이"+"에" → "예"!',
+          'ㅘ': 'ㅗ + ㅏ 를 빠르게 이어 "와"!', 'ㅙ': 'ㅗ + ㅐ → "왜"!', 'ㅚ': '입술을 둥글려 "외"!',
+          'ㅝ': 'ㅜ + ㅓ 를 빠르게 이어 "워"!', 'ㅞ': 'ㅜ + ㅔ → "웨"!', 'ㅟ': 'ㅜ + ㅣ → "위"!', 'ㅢ': 'ㅡ 에서 ㅣ 로 미끄러지듯 "의"!'
+        },
+        cTips: {
+          plain: '🫧 평음: 목에 힘을 빼고 비눗방울처럼 부드럽게 바람을 내보내요!',
+          asp: '💨 격음: 볼에 바람을 모아 입 앞으로 강하게 훅! 터뜨려요!',
+          tense: '⚡ 경음: 바람을 빼지 않고 찌릿하게 힘을 주어 단단하게 끊어 발음해요!',
+          nasal: '🎵 비음/유음: 코나 입안에서 부드럽게 울리는 소리예요.',
+          ieung: '⭕ 투명 영웅 ㅇ: 초성(처음)에서는 소리가 없고(으), 받침(끝)에 올 때만 [ng] 소리가 나요!'
+        },
+        words: {
+          '아이': '아이 (어린이)', '우유': '우유', '커피': '커피', '버스': '버스', '사과': '사과', '바나나': '바나나',
+          '부엌': '부엌', '밖': '밖', '한국': '한국', '꽃': '꽃', '물': '물', '밤': '밤', '앞': '앞', '공': '공',
+          '한국어': '한국어', '밥을': '밥을', '옷이': '옷이', '먹어요': '먹어요', '음악': '음악', '할아버지': '할아버지'
+        }
+      },
+      zh: {
+        appTitle: 'K-OS 韩语泡泡!', levelBadge: '1级', subtitle: '和MoMo一起快乐学韩语字母！',
+        prev: '上一步', next: '下一步', listen: '听发音', listenNormal: '标准 (1.0x)', listenSlow: '慢速 (0.7x)',
+        consonant: '辅音', vowel: '元音', syllable: '合体!', clear: '清除', trace: '霓虹描红',
+        apply: '测试', dictNote: '可在国立国语院及Naver词典收听标准真人发音',
+        xray: 'X光透视', plain: '松音', asp: '送气音', tense: '紧音', letterName: '字母名',
+        basicV: '基本元音 (10)', complexV: '复合元音 (11)', tapHint: '点击任意泡泡！',
+        twinsTitle: '易混双胞胎 — 交替点击对比！',
+        s2BasicLabel: '基本辅音 (14) — 纯净 "ㅡ" 音值！',
+        s2TenseLabel: '双辅音 / 紧音 (5)',
+        s2TriadTitle: '⚡ 三级能量对比（看粒子特效！）',
+        s3Horiz: '↔ 左右结构', s3Vert: '↕ 上下结构',
+        s3PickC: '1. 选择辅音（发纯 "ㅡ" 音！）', s3PickV: '2. 点击元音合体！（注意 ↔ 与 ↕）',
+        s3WordsTitle: '🌟 真实韩语单词（无收音）',
+        s4Unlocked: '🧲 收音磁铁已解锁！', s4PickB: '🧲 选择下方收音（27个）',
+        s4PortalTitle: '🌀 7大代表音传送门（27个收音归于此！）',
+        s4PortalDesc: '所有27个收音在音节末尾都只发7种闭口代表音 (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ)！',
+        s5JumpBtn: '起跳并收听!',
+        s5NoLiaison: '该词无需连音跳跃 — 按字面清晰朗读即可！',
+        s5Invalid: '请输入2~4个韩语汉字（例：한국어）。',
+        steps: [
+          { short: '元音', icon: '👄', title: '第1步 · 元音 (모음)', desc: '点击元音泡泡，观察MoMo口型变化并收听标准发音！' },
+          { short: '辅音', icon: '🫧', title: '第2步 · 辅音（纯 "ㅡ" 音！）', desc: '点击辅音收听纯净音值 (그, 느, 드...) 并触发通感粒子！' },
+          { short: '果冻合体', icon: '✨', title: '第3步 · 果冻合体实验室 (辅+元)', desc: '碰撞辅音与元音合体成音节！区分左右(↔)与上下(↕)结构。' },
+          { short: '收音磁铁', icon: '🧲', title: '第4步 · 收音磁铁 & 7音传送门', desc: '吸附收音到下方，看看7个代表音传送门中哪一个亮起！' },
+          { short: '连音蹦床', icon: '🚀', title: '第5步 · 连音蹦床大跳跃！', desc: '观看收音跃起弹飞无声的 "ㅇ"，滑入下一个音节！' }
+        ],
+        places: { bilabial: '双唇', alveolar: '上齿龈', palatal: '硬腭', velar: '舌根', glottal: '喉咙' },
+        vTips: {
+          'ㅏ':'自然张大嘴发 "a"！','ㅑ':'快速由 "i" 滑向 "a" (ya)。','ㅓ':'嘴唇不圆，下巴垂直放松发 "eo"。','ㅕ':'"i"+"eo" (yeo)。',
+          'ㅗ':'双唇拢成可爱的小圆形发 "o"！','ㅛ':'"i"+"o" (yo)。','ㅜ':'双唇向前撅起发 "u"。','ㅠ':'"i"+"u" (yu)。',
+          'ㅡ':'嘴角向两侧平拉，不圆唇发 "eu"！','ㅣ':'像拍照微笑一样拉宽发 "i"！','ㅐ':'张大嘴发 "ae"。','ㅔ':'嘴型稍小发 "e"。',
+          'ㅒ':'yae','ㅖ':'ye','ㅘ':'ㅗ+ㅏ → "wa"','ㅙ':'wae','ㅚ':'we','ㅝ':'ㅜ+ㅓ → "wo"','ㅞ':'we','ㅟ':'wi','ㅢ':'ㅡ+ㅣ → "ui"'
+        },
+        cTips: {
+          plain: '🫧 松音：喉咙放松，轻轻飘出柔和气泡气流！',
+          asp: '💨 送气音：鼓起脸颊用力喷出强风与彩纸！',
+          tense: '⚡ 紧音：几乎不吐气，绷紧发声，像闪电般干脆！',
+          nasal: '🎵 鼻音/流音：柔和共鸣的声音。',
+          ieung: '⭕ 隐形英雄 ㅇ：在开头不发音（으），在下方收音位置发 [ng] 音！'
+        },
+        words: {
+          '아이':'孩子','우유':'牛奶','커피':'咖啡','버스':'公交车','사과':'苹果','바나나':'香蕉',
+          '부엌':'厨房','밖':'外面','한국':'韩国','꽃':'花','물':'水','밤':'夜晚','앞':'前面','공':'球',
+          '한국어':'韩国语','밥을':'米饭(宾)','옷이':'衣服(主)','먹어요':'吃','음악':'音乐','할아버지':'爷爷'
+        }
+      },
+      ja: {
+        appTitle: 'K-OS ハングルポップ!', levelBadge: 'LV.1', subtitle: 'モモと一緒に楽しくハングルを学ぼう！',
+        prev: '前へ', next: '次へ', listen: '聞く', listenNormal: '標準 (1.0x)', listenSlow: 'ゆっくり (0.7x)',
+        consonant: '子音', vowel: '母音', syllable: '合体!', clear: '消去', trace: 'ネオン書き',
+        apply: '試す', dictNote: '国立国語院・Naver辞書で公式の標準語音声を確認できます',
+        xray: 'X線ビジョン', plain: '平音', asp: '激音', tense: '濃音', letterName: '文字名',
+        basicV: '基本母音 (10)', complexV: '合成母音 (11)', tapHint: 'バブルをタップ！',
+        twinsTitle: '似ている双子母音 — 交互に聞き比べ！',
+        s2BasicLabel: '基本子音 (14) — 純粋な「ㅡ」の音！',
+        s2TenseLabel: '双子音 / 濃音 (5)',
+        s2TriadTitle: '⚡ 3段階パワーメーター（エフェクトに注目！）',
+        s3Horiz: '↔ 横の結合', s3Vert: '↕ 縦の結合',
+        s3PickC: '1. 子音を選ぶ（純粋な「ㅡ」音！）', s3PickV: '2. 母音をタップして合体！(↔ vs ↕)',
+        s3WordsTitle: '🌟 実際の単語（パッチムなし）',
+        s4Unlocked: '🧲 パッチム磁石が解放！', s4PickB: '🧲 下に付けるパッチムを選ぶ (27個)',
+        s4PortalTitle: '🌀 7つの代表音ポータル（27個がここに集結！）',
+        s4PortalDesc: '音節の最後に来る27個のパッチムは、たった7つの代表音 (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ) になります！',
+        s5JumpBtn: 'ジャンプ＆聞く!',
+        s5NoLiaison: '連音ジャンプなし — そのまま読んでみましょう！',
+        s5Invalid: '2〜4文字のハングルを入力してください（例：한국어）。',
+        steps: [
+          { short: '母音', icon: '👄', title: 'ステップ1 · 母音 (모음)', desc: '母音をタップしてモモの口の形と標準発音をチェック！' },
+          { short: '子音', icon: '🫧', title: 'ステップ2 · 子音（純粋な「ㅡ」音！）', desc: '子音をタップして純粋な音 (그, 느, 드...) とエフェクトを体験！' },
+          { short: 'ゼリー合体', icon: '✨', title: 'ステップ3 · ゼリー合体ラボ (子音+母音)', desc: '子音と母音を合体させよう！横結合(↔)と縦結合(↕)をマスター。' },
+          { short: 'パッチム', icon: '🧲', title: 'ステップ4 · パッチム磁石＆7音ポータル', desc: '下にパッチムをくっつけて、7つの代表音ポータルが光るのを見よう！' },
+          { short: 'トランポリン', icon: '🚀', title: 'ステップ5 · 連音トランポリンジャンプ！', desc: 'パッチムが飛び跳ねて無音の「ㅇ」を弾き飛ばす連音アニメーション！' }
+        ],
+        places: { bilabial: '両唇', alveolar: '歯茎', palatal: '硬口蓋', velar: '舌の奥', glottal: '喉' },
+        vTips: {
+          'ㅏ':'大きく口を開けて「あ」！','ㅑ':'「や」と滑らかに発音。','ㅓ':'唇を丸めず縦に開けて「お」。','ㅕ':'唇を丸めず「よ」。',
+          'ㅗ':'唇を小さく丸くすぼめて「お」！','ㅛ':'丸い唇で「よ」。','ㅜ':'唇を前に突き出して「う」。','ㅠ':'突き出して「ゆ」。',
+          'ㅡ':'唇を横に平らに引いて「う」！','ㅣ':'ニコッと横に引いて「い」！','ㅐ':'広めに開けて「え」。','ㅔ':'少し狭く「え」。',
+          'ㅒ':'いぇ','ㅖ':'いぇ','ㅘ':'ㅗ+ㅏ → わ','ㅙ':'うぇ','ㅚ':'うぇ','ㅝ':'ㅜ+ㅓ → うぉ','ㅞ':'うぇ','ㅟ':'うぃ','ㅢ':'ㅡ+ㅣ → うぃ'
+        },
+        cTips: {
+          plain: '🫧 平音：喉の力を抜いてシャボン玉のように優しく息を出します！',
+          asp: '💨 激音：ほっぺを膨らませて強い風を勢いよく吹き出します！',
+          tense: '⚡ 濃音：息を出さず、稲妻のように鋭く詰めて発音します！',
+          nasal: '🎵 鼻音・流音：優しく響かせる音です。',
+          ieung: '⭕ 透明ヒーロー ㅇ：初声では無音（으）、下のパッチムでは [ng] と発音します！'
+        },
+        words: {
+          '아이':'子ども','우유':'牛乳','커피':'コーヒー','버스':'バス','사과':'りんご','바나나':'バナナ',
+          '부엌':'台所','밖':'外','한국':'韓国','꽃':'花','물':'水','밤':'夜','앞':'前','공':'ボール',
+          '한국어':'韓国語','밥을':'ご飯を','옷이':'服が','먹어요':'食べます','음악':'音楽','할아버지':'おじいさん'
+        }
+      },
+      vi: {
+        appTitle: 'K-OS Hangul Pop!', levelBadge: 'CẤP 1', subtitle: 'Học bảng chữ cái tiếng Hàn siêu vui cùng MoMo!',
+        prev: 'Trước', next: 'Tiếp theo', listen: 'Nghe', listenNormal: 'Chuẩn (1.0x)', listenSlow: 'Chậm (0.7x)',
+        consonant: 'Phụ âm', vowel: 'Nguyên âm', syllable: 'Hợp thể!', clear: 'Xóa', trace: 'Viết Neon',
+        apply: 'Thử từ', dictNote: 'Nghe phát âm chuẩn tại Từ điển NIKL / Naver',
+        xray: 'Tia X-Quang', plain: 'Thường', asp: 'Bật hơi', tense: 'Căng', letterName: 'Tên chữ',
+        basicV: 'Cơ bản (10)', complexV: 'Phức hợp (11)', tapHint: 'Chạm bong bóng!',
+        twinsTitle: 'Cặp đôi dễ nhầm — Chạm qua lại để so sánh!',
+        s2BasicLabel: "Phụ âm cơ bản (14) — Âm gốc 'ㅡ'!",
+        s2TenseLabel: 'Phụ âm đôi / Căng (5)',
+        s2TriadTitle: '⚡ Thước đo 3 cấp độ (Xem hiệu ứng hạt!)',
+        s3Horiz: '↔ Ghép ngang', s3Vert: '↕ Ghép dọc',
+        s3PickC: "1. Chọn Phụ âm (Âm gốc 'ㅡ'!)", s3PickV: '2. Chạm Nguyên âm để hợp thể! (↔ vs ↕)',
+        s3WordsTitle: '🌟 Từ tiếng Hàn thật (Chỉ Phụ + Nguyên âm)',
+        s4Unlocked: '🧲 Đã mở khóa Nam châm Batchim!', s4PickB: '🧲 Gắn Phụ âm cuối bên dưới (27 Batchim)',
+        s4PortalTitle: '🌀 Cổng 7 Âm Đại Diện (27 Batchim hội tụ tại đây!)',
+        s4PortalDesc: 'Ở cuối âm tiết, tất cả 27 phụ âm chỉ còn 7 âm đóng duy nhất (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ)!',
+        s5JumpBtn: 'Nhảy & Nghe!',
+        s5NoLiaison: 'Không có nối âm — hãy đọc rõ từng âm tiết!',
+        s5Invalid: 'Hãy nhập 2–4 âm tiết tiếng Hàn (VD: 한국어).',
+        steps: [
+          { short: 'Nguyên âm', icon: '👄', title: 'Bước 1 · Nguyên âm (모음)', desc: 'Chạm nguyên âm để xem khẩu hình MoMo và nghe chuẩn Hàn!' },
+          { short: 'Phụ âm', icon: '🫧', title: "Bước 2 · Phụ âm (Âm gốc 'ㅡ'!)", desc: 'Nghe âm gốc thuần túy (그, 느, 드...) kèm hiệu ứng hạt!' },
+          { short: 'Hợp thể', icon: '✨', title: 'Bước 3 · Phòng Hợp Thể (Phụ + Nguyên)', desc: 'Va chạm Phụ âm + Nguyên âm thành chữ! Xem ghép ngang ↔ và dọc ↕.' },
+          { short: 'Batchim', icon: '🧲', title: 'Bước 4 · Nam châm Batchim & 7 Cổng Âm', desc: 'Gắn phụ âm cuối và xem Cổng âm đại diện nào phát sáng!' },
+          { short: 'Nối âm', icon: '🚀', title: 'Bước 5 · Nhảy Bạt Lò Xo Nối Âm!', desc: "Xem Batchim nhảy vọt đánh bật chữ 'ㅇ' câm sang âm tiết kế tiếp!" }
+        ],
+        places: { bilabial: 'Hai môi', alveolar: 'Chân răng', palatal: 'Vòm cứng', velar: 'Cuống lưỡi', glottal: 'Cổ họng' },
+        vTips: {
+          'ㅏ':'Mở rộng miệng như "a"!','ㅑ':'Lướt nhanh thành "ya".','ㅓ':'Mở hàm dọc, KHÔNG tròn môi ("ơ").','ㅕ':'Lướt thành "yơ".',
+          'ㅗ':'Tròn môi nhỏ xinh như "ô"!','ㅛ':'Tròn môi "yô".','ㅜ':'Chu môi về phía trước như "u".','ㅠ':'Chu môi "yu".',
+          'ㅡ':'Cười dẹt sang hai bên, không tròn môi ("ư")!','ㅣ':'Cười tươi như "i"!','ㅐ':'Mở rộng "e".','ㅔ':'Mở vừa "ê".',
+          'ㅒ':'ye','ㅖ':'yê','ㅘ':'ㅗ+ㅏ → wa','ㅙ':'wae','ㅚ':'we','ㅝ':'ㅜ+ㅓ → wo','ㅞ':'we','ㅟ':'wi','ㅢ':'ㅡ+ㅣ → ưi'
+        },
+        cTips: {
+          plain: '🫧 Âm thường: Thả lỏng cổ họng, đẩy hơi nhẹ như bong bóng!',
+          asp: '💨 Âm bật hơi: Phồng má thổi luồng gió thật mạnh!',
+          tense: '⚡ Âm căng: Căng chặt cổ họng, KHÔNG bật hơi — sắc như tia chớp!',
+          nasal: '🎵 Âm mũi/lỏng: Vang êm qua mũi hoặc lưỡi.',
+          ieung: '⭕ Anh hùng câm ㅇ: Câm ở đầu (으), và đọc là "ng" khi làm phụ âm cuối (Batchim)!'
+        },
+        words: {
+          '아이':'Trẻ em','우유':'Sữa','커피':'Cà phê','버스':'Xe buýt','사과':'Táo','바나나':'Chuối',
+          '부엌':'Nhà bếp','밖':'Bên ngoài','한국':'Hàn Quốc','꽃':'Hoa','물':'Nước','밤':'Ban đêm','앞':'Phía trước','공':'Quả bóng',
+          '한국어':'Tiếng Hàn','밥을':'Cơm','옷이':'Quần áo','먹어요':'Ăn','음악':'Âm nhạc','할아버지':'Ông nội'
+        }
+      },
+      bn: {
+        appTitle: 'K-OS হাঙ্গুল পপ!', levelBadge: 'লেভেল ১', subtitle: 'মোমোর সাথে মজার কোরিয়ান বর্ণমালা ল্যাব!',
+        prev: 'পূর্ববর্তী', next: 'পরবর্তী', listen: 'শুনুন', listenNormal: 'স্বাভাবিক (1.0x)', listenSlow: 'ধীরে (0.7x)',
+        consonant: 'ব্যঞ্জন', vowel: 'স্বর', syllable: 'যুক্ত!', clear: 'মুছুন', trace: 'নিয়ন লেখা',
+        apply: 'চেষ্টা করুন', dictNote: 'NIKL / Naver অভিধানে মানক উচ্চারণ যাচাই করুন',
+        xray: 'এক্স-রে ভিশন', plain: 'সাধারণ', asp: 'মহাপ্রাণ', tense: 'কঠিন', letterName: 'নাম',
+        basicV: 'মৌলিক (10)', complexV: 'যৌগিক (11)', tapHint: 'যেকোনো বাবলে ট্যাপ করুন!',
+        twinsTitle: 'বিভ্রান্তিকর জোড়া — পালাক্রমে ট্যাপ করুন!',
+        s2BasicLabel: "মৌলিক ব্যঞ্জনবর্ণ (14) — খাঁটি 'ㅡ' ধ্বনি!",
+        s2TenseLabel: 'যুগ্ম / কঠিন ব্যঞ্জনবর্ণ (5)',
+        s2TriadTitle: '⚡ ৩-স্তরের পাওয়ার মিটার (পার্টিকেল দেখুন!)',
+        s3Horiz: '↔ পাশাপাশি যুক্ত', s3Vert: '↕ উপর-নিচ যুক্ত',
+        s3PickC: "১. ব্যঞ্জনবর্ণ বাছুন (খাঁটি 'ㅡ' ধ্বনি!)", s3PickV: '২. যুক্ত করতে স্বরবর্ণ ট্যাপ করুন!',
+        s3WordsTitle: '🌟 আসল কোরিয়ান শব্দ (শুধু ব্যঞ্জন + স্বর)',
+        s4Unlocked: '🧲 বাচ্চিম ম্যাগনেট আনলক!', s4PickB: '🧲 নিচে বাচ্চিম লাগান (২৭টি)',
+        s4PortalTitle: '🌀 ৭-ধ্বনি পোর্টাল (২৭টি বাচ্চিম এখানেই মিলে!)',
+        s4PortalDesc: 'অক্ষরের নিচে বসলে ২৭টি ব্যঞ্জনবর্ণ মাত্র ৭টি বদ্ধ ধ্বনিতে (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ) পরিণত হয়!',
+        s5JumpBtn: 'লাফ দিন ও শুনুন!',
+        s5NoLiaison: 'সংযুক্ত লাফের প্রয়োজন নেই — স্পষ্টভাবে পড়ুন!',
+        s5Invalid: 'অনুগ্রহ করে ২-৪টি কোরিয়ান অক্ষর লিখুন (যেমন: 한국어)।',
+        steps: [
+          { short: 'স্বরবর্ণ', icon: '👄', title: 'ধাপ ১ · স্বরবর্ণ (모음)', desc: 'স্বরবর্ণে ট্যাপ করে মোমোর মুখের আকৃতি ও উচ্চারণ শুনুন!' },
+          { short: 'ব্যঞ্জনবর্ণ', icon: '🫧', title: "ধাপ ২ · ব্যঞ্জনবর্ণ (খাঁটি 'ㅡ' ধ্বনি!)", desc: 'খাঁটি ধ্বনি (그, 느, 드...) শুনুন এবং রঙিন পার্টিকেল দেখুন!' },
+          { short: 'জেলি যুক্ত', icon: '✨', title: 'ধাপ ৩ · জেলি ফিউশন ল্যাব (ব্যঞ্জন+স্বর)', desc: 'ব্যঞ্জন ও স্বরবর্ণ একসাথে যুক্ত করে অক্ষর তৈরি করুন!' },
+          { short: 'বাচ্চিম', icon: '🧲', title: 'ধাপ ৪ · বাচ্চিম ম্যাগনেট ও ৭-ধ্বনি পোর্টাল', desc: 'নিচে বাচ্চিম লাগিয়ে দেখুন কোন পোর্টাল জ্বলে ওঠে!' },
+          { short: 'ট্রাম্পোলিন', icon: '🚀', title: 'ধাপ ৫ · সংযুক্ত উচ্চারণ লাফ!', desc: "বাচ্চিম লাফ দিয়ে পরের নীরব 'ㅇ'-কে সরিয়ে দেয়!" }
+        ],
+        places: { bilabial: 'দুই ঠোঁট', alveolar: 'দাঁতের মাড়ি', palatal: 'তালু', velar: 'জিহ্বার গোড়া', glottal: 'গলা' },
+        vTips: {
+          'ㅏ':'মুখ বড় করে "আ" বলুন!','ㅑ':'"ইয়া" উচ্চারণ করুন।','ㅓ':'ঠোঁট গোল না করে "অ" বলুন।','ㅕ':'"ইয়" বলুন।',
+          'ㅗ':'ঠোঁট ছোট গোল করে "ও"!','ㅛ':'"ইয়ো"।','ㅜ':'ঠোঁট সামনে বাড়িয়ে "উ"।','ㅠ':'"ইউ"।',
+          'ㅡ':'ঠোঁট পাশে টেনে "উ" (গোল নয়)!','ㅣ':'হাসির মতো ঠোঁট টেনে "ই"!','ㅐ':'এ (ae)','ㅔ':'এ (e)',
+          'ㅒ':'yae','ㅖ':'ye','ㅘ':'ওয়া','ㅙ':'ওয়ে','ㅚ':'ওয়ে','ㅝ':'উও','ㅞ':'ওয়ে','ㅟ':'উই','ㅢ':'উই'
+        },
+        cTips: {
+          plain: '🫧 সাধারণ: গলা শিথিল রেখে নরম বুদবুদের মতো বাতাস ছাড়ুন!',
+          asp: '💨 মহাপ্রাণ: গাল ফুলিয়ে জোরে বাতাস ছাড়ুন!',
+          tense: '⚡ কঠিন: কোনো বাতাস না ছেড়ে বিদ্যুতের মতো তীক্ষ্ণভাবে বলুন!',
+          nasal: '🎵 নাসিক্য: নাক বা মুখ দিয়ে নরমভাবে গুনগুন ধ্বনি।',
+          ieung: '⭕ নীরব নায়ক ㅇ: শুরুতে নীরব (으), এবং নিচে বাচ্চিমে "ng" (ঙ) উচ্চারিত হয়!'
+        },
+        words: {
+          '아이':'শিশু','우유':'দুধ','커피':'কফি','버스':'বাস','사과':'আপেল','바나나':'কলা',
+          '부엌':'রান্নাঘর','밖':'বাইরে','한국':'কোরিয়া','꽃':'ফুল','물':'পানি','밤':'রাত','앞':'সামনে','공':'বল',
+          '한국어':'কোরিয়ান ভাষা','밥을':'ভাত','옷이':'কাপড়','먹어요':'খাই','음악':'সঙ্গীত','할아버지':'দাদা'
+        }
+      },
+      ru: {
+        appTitle: 'K-OS Хангыль Поп!', levelBadge: 'УР.1', subtitle: 'Весёлая лаборатория корейского алфавита с МоМо!',
+        prev: 'Назад', next: 'Далее', listen: 'Слушать', listenNormal: 'Норм (1.0x)', listenSlow: 'Медленно (0.7x)',
+        consonant: 'Согласный', vowel: 'Гласный', syllable: 'Слияние!', clear: 'Очистить', trace: 'Неон-пропись',
+        apply: 'Проверить', dictNote: 'Проверьте эталонное аудио в словарях NIKL и Naver',
+        xray: 'Рентген', plain: 'Простой', asp: 'Придыхат.', tense: 'Напряж.', letterName: 'Имя',
+        basicV: 'Базовые (10)', complexV: 'Сложные (11)', tapHint: 'Нажми на пузырь!',
+        twinsTitle: 'Похожие пары — Нажимай по очереди!',
+        s2BasicLabel: "Базовые согласные (14) — Чистый звук 'ㅡ'!",
+        s2TenseLabel: 'Двойные / Напряжённые (5)',
+        s2TriadTitle: '⚡ 3-ступенчатый измеритель силы (Смотри частицы!)',
+        s3Horiz: '↔ Горизонтально (рядом)', s3Vert: '↕ Вертикально (сверху вниз)',
+        s3PickC: "1. Выбери согласный (Звук 'ㅡ'!)", s3PickV: '2. Нажми гласный для слияния! (↔ vs ↕)',
+        s3WordsTitle: '🌟 Настоящие слова (без патчима)',
+        s4Unlocked: '🧲 Магнит патчима открыт!', s4PickB: '🧲 Прикрепи патчим снизу (27 согласных)',
+        s4PortalTitle: '🌀 Портал 7 звуков (Все 27 патчимов ведут сюда!)',
+        s4PortalDesc: 'В конце слога все 27 согласных упрощаются всего до 7 закрытых звуков (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ)!',
+        s5JumpBtn: 'Прыжок и звук!',
+        s5NoLiaison: 'Прыжок не нужен — произнесите слоги чётко!',
+        s5Invalid: 'Введите 2–4 корейских слога (напр.: 한국어).',
+        steps: [
+          { short: 'Гласные', icon: '👄', title: 'Шаг 1 · Гласные (모음)', desc: 'Нажимайте гласные, смотрите на рот МоМо и слушайте!' },
+          { short: 'Согласные', icon: '🫧', title: "Шаг 2 · Согласные (Чистый 'ㅡ'!)", desc: 'Слушайте чистый звук (그, 느, 드...) и ловите частицы!' },
+          { short: 'Слияние', icon: '✨', title: 'Шаг 3 · Желе-слияние (Согл + Гласн)', desc: 'Столкните согласный и гласный! Изучите схемы ↔ и ↕.' },
+          { short: 'Патчим', icon: '🧲', title: 'Шаг 4 · Магнит патчима и 7 порталов', desc: 'Прикрепите патчим снизу и посмотрите, какой портал загорится!' },
+          { short: 'Батут', icon: '🚀', title: 'Шаг 5 · Батут связывания (연음)!', desc: "Смотрите, как патчим перепрыгивает и выбивает немую 'ㅇ'!" }
+        ],
+        places: { bilabial: 'Губы', alveolar: 'Альвеолы', palatal: 'Нёбо', velar: 'Корень языка', glottal: 'Горло' },
+        vTips: {
+          'ㅏ':'Широко откройте рот: «а»!','ㅑ':'«я».','ㅓ':'Не округляйте губы, опустите челюсть: «о/э».','ㅕ':'«ё» без округления.',
+          'ㅗ':'Сделайте губы маленьким кружком: «о»!','ㅛ':'«ё» с круглыми губами.','ㅜ':'Вытяните губы вперёд: «у».','ㅠ':'«ю».',
+          'ㅡ':'Растяните губы в плоскую улыбку: «ы»!','ㅣ':'Широкая улыбка: «и»!','ㅐ':'Открытое «э».','ㅔ':'«е».',
+          'ㅒ':'йэ','ㅖ':'йе','ㅘ':'ва','ㅙ':'вэ','ㅚ':'вэ','ㅝ':'во','ㅞ':'ве','ㅟ':'ви','ㅢ':'ый'
+        },
+        cTips: {
+          plain: '🫧 Простой: расслабьте горло и мягко выдохните пузырёк воздуха!',
+          asp: '💨 Придыхательный: надуйте щёки и выдохните мощный поток ветра!',
+          tense: '⚡ Напряжённый: резко и почти БЕЗ выдоха, как искра молнии!',
+          nasal: '🎵 Сонорный: мягкий резонанс через нос или язык.',
+          ieung: '⭕ Немой герой ㅇ: в начале слога не читается (으), а внизу (патчим) даёт носовой [ng]!'
+        },
+        words: {
+          '아이':'Ребёнок','우유':'Молоко','커피':'Кофе','버스':'Автобус','사과':'Яблоко','바나나':'Банан',
+          '부엌':'Кухня','밖':'Снаружи','한국':'Корея','꽃':'Цветок','물':'Вода','밤':'Ночь','앞':'Перед','공':'Мяч',
+          '한국어':'Корейский язык','밥을':'Рис','옷이':'Одежда','먹어요':'Ем','음악':'Музыка','할아버지':'Дедушка'
+        }
+      },
+      mn: {
+        appTitle: 'K-OS Хангыл Поп!', levelBadge: '1-Р ТҮВШИН', subtitle: 'МоМо-той хамт Солонгос цагаан толгой сурцгаая!',
+        prev: 'Өмнөх', next: 'Дараагийн', listen: 'Сонсох', listenNormal: 'Энгийн (1.0x)', listenSlow: 'Удаан (0.7x)',
+        consonant: 'Гийгүүлэгч', vowel: 'Эгшиг', syllable: 'Нэгдэл!', clear: 'Арилгах', trace: 'Неон бичих',
+        apply: 'Шалгах', dictNote: 'NIKL / Naver толь бичгээс стандарт дуудлага сонсоорой',
+        xray: 'Рентген', plain: 'Энгийн', asp: 'Хийтэй', tense: 'Чанга', letterName: 'Нэр',
+        basicV: 'Үндсэн (10)', complexV: 'Нийлмэл (11)', tapHint: 'Бөмбөлөг дээр дар!',
+        twinsTitle: 'Андуурам хосууд — Ээлжлэн дарж харьцуул!',
+        s2BasicLabel: "Үндсэн гийгүүлэгч (14) — Цэвэр 'ㅡ' авиа!",
+        s2TenseLabel: 'Давхар / Чанга гийгүүлэгч (5)',
+        s2TriadTitle: '⚡ 3 шатлалт хүч хэмжигч (Эффектийг хар!)',
+        s3Horiz: '↔ Хэвтээ холболт', s3Vert: '↕ Босоо холболт',
+        s3PickC: "1. Гийгүүлэгч сонго (Цэвэр 'ㅡ'!)", s3PickV: '2. Эгшиг дарж нэгтгэ! (↔ vs ↕)',
+        s3WordsTitle: '🌟 Бодит үгс (Дэвсгэргүй)',
+        s4Unlocked: '🧲 Дэвсгэр соронз нээгдлээ!', s4PickB: '🧲 Доод дэвсгэр наах (27 гийгүүлэгч)',
+        s4PortalTitle: '🌀 7 авианы портал (27 дэвсгэр энд цуглана!)',
+        s4PortalDesc: 'Үеийн төгсгөлд 27 гийгүүлэгч бүгд ердөө 7 хаалттай авиа (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ) болдог!',
+        s5JumpBtn: 'Үсэрч сонсох!',
+        s5NoLiaison: 'Холбох үсрэлт байхгүй — тод уншаарай!',
+        s5Invalid: '2–4 Солонгос үе оруулна уу (ж: 한국어).',
+        steps: [
+          { short: 'Эгшиг', icon: '👄', title: 'Алхам 1 · Эгшиг (모음)', desc: 'Эгшиг дарж МоМо-гийн амны хэлбэр ба дуудлагыг хараарай!' },
+          { short: 'Гийгүүлэгч', icon: '🫧', title: "Алхам 2 · Гийгүүлэгч (Цэвэр 'ㅡ'!)", desc: 'Цэвэр авиа (그, 느, 드...) болон эффектүүдийг мэдэр!' },
+          { short: 'Нэгтгэх', icon: '✨', title: 'Алхам 3 · Жели нэгдэл (Гийг + Эгшиг)', desc: 'Гийгүүлэгч ба эгшгийг мөргөлдүүлж үе үүсгэ!' },
+          { short: 'Дэвсгэр', icon: '🧲', title: 'Алхам 4 · Дэвсгэр соронз & 7 портал', desc: 'Доороос дэвсгэр нааж аль портал асахыг хараарай!' },
+          { short: 'Трамплин', icon: '🚀', title: 'Алхам 5 · Холбох дуудлагын трамплин!', desc: "Дэвсгэр үсэрч дуугүй 'ㅇ'-г түлхэн дараагийн үе рүү орно!" }
+        ],
+        places: { bilabial: 'Хоёр уруул', alveolar: 'Буйл', palatal: 'Тагнай', velar: 'Хэлний уг', glottal: 'Хоолой' },
+        vTips: {
+          'ㅏ':'Амаа том ангайж "а"!','ㅑ':'"я".','ㅓ':'Уруулаа бөөрөнхийлөлгүй "ө".','ㅕ':'"ё".',
+          'ㅗ':'Уруулаа жижиг бөөрөнхий болгож "о"!','ㅛ':'"ёо".','ㅜ':'Уруулаа урагш цорвойлгож "у".','ㅠ':'"ю".',
+          'ㅡ':'Уруулаа хажуу тийш тэнийлгэж "ү"!','ㅣ':'Инээмсэглэж "и"!','ㅐ':'э','ㅔ':'е',
+          'ㅒ':'еэ','ㅖ':'е','ㅘ':'ва','ㅙ':'вэ','ㅚ':'вэ','ㅝ':'во','ㅞ':'ве','ㅟ':'ви','ㅢ':'үй'
+        },
+        cTips: {
+          plain: '🫧 Энгийн: хоолойгоо суллаж хөөс мэт зөөлөн хий гарга!',
+          asp: '💨 Хийтэй: хацраа түмбийлгэж хүчтэй салхи үлээ!',
+          tense: '⚡ Чанга: хий гаргалгүй аянга мэт огцом хэл!',
+          nasal: '🎵 Хамрын авиа: зөөлөн цуурайтах авиа.',
+          ieung: '⭕ Дуугүй баатар ㅇ: эхэндээ дуугүй (으), доод дэвсгэрт [ng] гэж дуудагдана!'
+        },
+        words: {
+          '아이':'Хүүхэд','우유':'Сүү','커피':'Кофе','버스':'Автобус','사과':'Алим','바나나':'Гадил',
+          '부엌':'Гал тогоо','밖':'Гадна','한국':'Солонгос','꽃':'Цэцэг','물':'Ус','밤':'Шөнө','앞':'Урд','공':'Бөмбөг',
+          '한국어':'Солонгос хэл','밥을':'Будааг','옷이':'Хувцас','먹어요':'Иддэг','음악':'Хөгжим','할아버지':'Өвөө'
+        }
+      },
+      my: {
+        appTitle: 'K-OS ဟန်ဂုလ် ပေါ့ပ်!', levelBadge: 'အဆင့် ၁', subtitle: 'MoMo နှင့်အတူ ပျော်စရာ ကိုရီးယားအက္ခရာ လက်တွေ့ခန်း!',
+        prev: 'ရှေ့', next: 'နောက်', listen: 'နားထောင်', listenNormal: 'ပုံမှန် (1.0x)', listenSlow: 'နှေးနှေး (0.7x)',
+        consonant: 'ဗျည်း', vowel: 'သရ', syllable: 'ပေါင်းစပ်!', clear: 'ဖျက်', trace: 'နီယွန်ရေး',
+        apply: 'စမ်းရန်', dictNote: 'NIKL / Naver အဘိဓာန်တွင် စံအသံထွက်ကို စစ်ဆေးနိုင်သည်',
+        xray: 'X-Ray ကြည့်', plain: 'ရိုးရိုး', asp: 'လေပြင်း', tense: 'တင်းမာ', letterName: 'အမည်',
+        basicV: 'အခြေခံ (10)', complexV: 'ပေါင်းစပ် (11)', tapHint: 'ပူဖောင်းကို နှိပ်ပါ!',
+        twinsTitle: 'မှားတတ်သော အတွဲများ — အပြန်အလှန် နှိပ်ပါ!',
+        s2BasicLabel: "အခြေခံဗျည်း (14) — 'ㅡ' အသံစစ်!",
+        s2TenseLabel: 'နှစ်ထပ် / တင်းမာဗျည်း (5)',
+        s2TriadTitle: '⚡ ၃-ဆင့် စွမ်းအားမီတာ (အမှုန်လေးများ ကြည့်ပါ!)',
+        s3Horiz: '↔ ဘေးချင်းကပ်', s3Vert: '↕ အပေါ်အောက်',
+        s3PickC: "၁. ဗျည်းရွေးပါ ('ㅡ' အသံစစ်!)", s3PickV: '၂. ပေါင်းစပ်ရန် သရနှိပ်ပါ!',
+        s3WordsTitle: '🌟 တကယ့်စကားလုံးများ (အသတ်မပါ)',
+        s4Unlocked: '🧲 အသတ်သံလိုက် ဖွင့်ပြီး!', s4PickB: '🧲 အောက်တွင် အသတ်ကပ်ပါ (၂၇ လုံး)',
+        s4PortalTitle: '🌀 ၇-သံ ပေါ်တယ် (အသတ် ၂၇ လုံး ဤနေရာသို့ ရောက်သည်!)',
+        s4PortalDesc: 'စာလုံးအဆုံးရှိ အသတ် ၂၇ လုံးလုံးသည် ၇ သံ (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ) သာ ထွက်ပါသည်!',
+        s5JumpBtn: 'ခုန်ပြီး နားထောင်!',
+        s5NoLiaison: 'အသံဆက် ခုန်ရန်မလို — ရှင်းရှင်းဖတ်ပါ!',
+        s5Invalid: 'ကိုရီးယားစာလုံး ၂–၄ လုံး ထည့်ပါ (ဥပမာ: 한국어)။',
+        steps: [
+          { short: 'သရ', icon: '👄', title: 'အဆင့် ၁ · သရများ (모음)', desc: 'MoMo ၏ ပါးစပ်ပုံစံနှင့် စံအသံထွက်ကို ကြည့်ရှုနားထောင်ပါ!' },
+          { short: 'ဗျည်း', icon: '🫧', title: "အဆင့် ၂ · ဗျည်း ('ㅡ' အသံစစ်!)", desc: 'အသံစစ် (그, 느, 드...) နှင့် အရောင်စုံအမှုန်လေးများကို ခံစားပါ!' },
+          { short: 'ပေါင်းစပ်', icon: '✨', title: 'အဆင့် ၃ · ဂျယ်လီပေါင်းစပ်ခန်း (ဗျည်း+သရ)', desc: 'ဗျည်းနှင့်သရ ပေါင်းစပ်ပြီး ဘေးကပ် ↔ နှင့် အပေါ်အောက် ↕ ကို ကြည့်ပါ!' },
+          { short: 'အသတ်', icon: '🧲', title: 'အဆင့် ၄ · အသတ်သံလိုက်နှင့် ၇-သံ ပေါ်တယ်', desc: 'အောက်တွင် အသတ်ကပ်ပြီး မည်သည့်ပေါ်တယ် လင်းလာမည်ကို ကြည့်ပါ!' },
+          { short: 'ခုန်ကူး', icon: '🚀', title: 'အဆင့် ၅ · အသံဆက် ခုန်ကူးစက်!', desc: "အသတ်က ခုန်ကူးပြီး အသံမဲ့ 'ㅇ' ကို တွန်းထုတ်ပုံကို ကြည့်ပါ!" }
+        ],
+        places: { bilabial: 'နှုတ်ခမ်း', alveolar: 'သွားဖုံး', palatal: 'အာခေါင်', velar: 'လျှာရင်း', glottal: 'လည်ချောင်း' },
+        vTips: {
+          'ㅏ':'ပါးစပ်ကျယ်ကျယ်ဖွင့်၍ "အာ"!','ㅑ':'"ယာ"','ㅓ':'နှုတ်ခမ်းမဝိုင်းဘဲ "အော"','ㅕ':'"ယော"',
+          'ㅗ':'နှုတ်ခမ်းဝိုင်း၍ "အို"!','ㅛ':'"ယို"','ㅜ':'နှုတ်ခမ်းစူ၍ "အူ"','ㅠ':'"ယူ"',
+          'ㅡ':'နှုတ်ခမ်းဘေးဆွဲ၍ "အု"!','ㅣ':'ပြုံးပြီး "အီ"!','ㅐ':'အဲ','ㅔ':'အေ',
+          'ㅒ':'ယဲ','ㅖ':'ယေ','ㅘ':'ဝါ','ㅙ':'ဝဲ','ㅚ':'ဝေ','ㅝ':'ဝေါ','ㅞ':'ဝေ','ㅟ':'ဝီ','ㅢ':'အွီ'
+        },
+        cTips: {
+          plain: '🫧 ရိုးရိုး: လည်ချောင်းလျှော့၍ ပူဖောင်းလို ညင်သာစွာ ထွက်ပါ!',
+          asp: '💨 လေပြင်း: ပါးဖောင်းပြီး လေပြင်းပြင်း မှုတ်ထုတ်ပါ!',
+          tense: '⚡ တင်းမာ: လေမထွက်ဘဲ လျှပ်စီးလို ပြတ်ပြတ်ထွက်ပါ!',
+          nasal: '🎵 နှာသံ: ညင်သာစွာ မြည်သောအသံ။',
+          ieung: '⭕ အသံမဲ့ ㅇ: အစတွင် အသံမထွက် (으)၊ အသတ်နေရာတွင် "ng" (င) သံ ထွက်ပါသည်!'
+        },
+        words: {
+          '아이':'ကလေး','우유':'နွားနို့','커피':'ကော်ဖီ','버스':'ဘတ်စ်ကား','사과':'ပန်းသီး','바나나':'ငှက်ပျောသီး',
+          '부엌':'မီးဖိုချောင်','밖':'အပြင်','한국':'ကိုရီးယား','꽃':'ပန်း','물':'ရေ','밤':'ည','앞':'အရှေ့','공':'ဘောလုံး',
+          '한국어':'ကိုရီးယားဘာသာ','밥을':'ထမင်း','옷이':'အဝတ်','먹어요':'စားသည်','음악':'ဂီတ','할아버지':'အဘိုး'
+        }
+      },
+      ne: {
+        appTitle: 'K-OS हान्गुल पप!', levelBadge: 'तह १', subtitle: 'मोमोसँग रमाइलो कोरियन वर्णमाला ल्याब!',
+        prev: 'अघिल्लो', next: 'अर्को', listen: 'सुन्नुहोस्', listenNormal: 'सामान्य (1.0x)', listenSlow: 'बिस्तारै (0.7x)',
+        consonant: 'व्यञ्जन', vowel: 'स्वर', syllable: 'मिलन!', clear: 'मेट्नुहोस्', trace: 'नियोन लेखाइ',
+        apply: 'प्रयास', dictNote: 'NIKL / Naver शब्दकोशमा मानक उच्चारण जाँच गर्नुहोस्',
+        xray: 'एक्स-रे', plain: 'सामान्य', asp: 'महाप्राण', tense: 'कठोर', letterName: 'नाम',
+        basicV: 'आधारभूत (10)', complexV: 'संयुक्त (11)', tapHint: 'कुनै बबलमा ट्याप गर्नुहोस्!',
+        twinsTitle: 'झुक्किने जोडी — पालैपालो ट्याप गर्नुहोस्!',
+        s2BasicLabel: "आधारभूत व्यञ्जन (14) — शुद्ध 'ㅡ' ध्वनि!",
+        s2TenseLabel: 'द्वित्व / कठोर व्यञ्जन (5)',
+        s2TriadTitle: '⚡ ३-स्तरीय पावर मिटर (पार्टिकल हेर्नुहोस्!)',
+        s3Horiz: '↔ तेर्सो मिलन', s3Vert: '↕ ठाडो मिलन',
+        s3PickC: "१. व्यञ्जन छान्नुहोस् (शुद्ध 'ㅡ'!)", s3PickV: '२. जोड्न स्वर ट्याप गर्नुहोस्!',
+        s3WordsTitle: '🌟 वास्तविक शब्दहरू (बाच्छिम बिना)',
+        s4Unlocked: '🧲 बाच्छिम चुम्बक खुल्यो!', s4PickB: '🧲 तल बाच्छिम जोड्नुहोस् (२७ वटा)',
+        s4PortalTitle: '🌀 ७-ध्वनि पोर्टल (सबै २७ बाच्छिम यहाँ मिल्छन्!)',
+        s4PortalDesc: 'अक्षरको अन्त्यमा सबै २७ व्यञ्जन मात्र ७ बन्द ध्वनि (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ) बन्छन्!',
+        s5JumpBtn: 'उफ्रनुहोस् र सुन्नुहोस्!',
+        s5NoLiaison: 'जडान उफ्राइ आवश्यक छैन — स्पष्ट पढ्नुहोस्!',
+        s5Invalid: 'कृपया २–४ कोरियन अक्षर लेख्नुहोस् (जस्तै: 한국어)।',
+        steps: [
+          { short: 'स्वर', icon: '👄', title: 'चरण १ · स्वरहरू (모음)', desc: 'स्वर ट्याप गरी मोमोको मुखको आकार र उच्चारण सुन्नुहोस्!' },
+          { short: 'व्यञ्जन', icon: '🫧', title: "चरण २ · व्यञ्जन (शुद्ध 'ㅡ' ध्वनि!)", desc: 'शुद्ध ध्वनि (그, 느, 드...) र रंगीन पार्टिकल अनुभव गर्नुहोस्!' },
+          { short: 'जेली मिलन', icon: '✨', title: 'चरण ३ · जेली फ्युजन ल्याब (व्यञ्जन+स्वर)', desc: 'व्यञ्जन र स्वर जोडेर अक्षर बनाउनुहोस्! तेर्सो ↔ र ठाडो ↕ हेर्नुहोस्।' },
+          { short: 'बाच्छिम', icon: '🧲', title: 'चरण ४ · बाच्छिम चुम्बक र ७-ध्वनि पोर्टल', desc: 'तल बाच्छिम जोडी कुन पोर्टल बल्छ हेर्नुहोस्!' },
+          { short: 'ट्राम्पोलिन', icon: '🚀', title: 'चरण ५ · लिआसन ट्राम्पोलिन जम्प!', desc: "बाच्छिम उफ्रेर मौन 'ㅇ' लाई हटाउँदै अर्को अक्षरमा जान्छ!" }
+        ],
+        places: { bilabial: 'दुई ओठ', alveolar: 'गिजा', palatal: 'तालु', velar: 'जिब्रोको फेद', glottal: 'घाँटी' },
+        vTips: {
+          'ㅏ':'मुख ठूलो खोली "आ"!','ㅑ':'"या"','ㅓ':'ओठ गोलो नपारी "अ"','ㅕ':'"य"',
+          'ㅗ':'ओठ सानो गोलो पारी "ओ"!','ㅛ':'"यो"','ㅜ':'ओठ अगाडि बढाएर "उ"','ㅠ':'"यु"',
+          'ㅡ':'ओठ छेउमा तन्काएर "उ"!','ㅣ':'मुस्कुराउँदै "इ"!','ㅐ':'ए','ㅔ':'ए',
+          'ㅒ':'ये','ㅖ':'ये','ㅘ':'वा','ㅙ':'वे','ㅚ':'वे','ㅝ':'वो','ㅞ':'वे','ㅟ':'वि','ㅢ':'उइ'
+        },
+        cTips: {
+          plain: '🫧 सामान्य: घाँटी खुकुलो राखी बबल जस्तै नरम हावा छोड्नुहोस्!',
+          asp: '💨 महाप्राण: गाला फुलाएर जोडले हावा फाल्नुहोस्!',
+          tense: '⚡ कठोर: हावा नछोडी बिजुली जस्तै तिखो उच्चारण!',
+          nasal: '🎵 नासिक्य: नरम गुन्जने ध्वनि।',
+          ieung: '⭕ मौन नायक ㅇ: सुरुमा मौन (으), र तल बाच्छिममा "ng" (ङ) उच्चारण हुन्छ!'
+        },
+        words: {
+          '아이':'बच्चा','우유':'दूध','커피':'कफी','버스':'बस','사과':'स्याउ','바나나':'केरा',
+          '부엌':'भान्सा','밖':'बाहिर','한국':'कोरिया','꽃':'फूल','물':'पानी','밤':'रात','앞':'अगाडि','공':'बल',
+          '한국어':'कोरियन भाषा','밥을':'भात','옷이':'लुगा','먹어요':'खान्छु','음악':'संगीत','할아버지':'हजुरबुबा'
+        }
+      },
+      es: {
+        appTitle: 'K-OS Hangul Pop!', levelBadge: 'NV.1', subtitle: '¡Laboratorio divertido del alfabeto coreano con MoMo!',
+        prev: 'Ant.', next: 'Siguiente', listen: 'Escuchar', listenNormal: 'Normal (1.0x)', listenSlow: 'Lento (0.7x)',
+        consonant: 'Consonante', vowel: 'Vocal', syllable: '¡Fusión!', clear: 'Borrar', trace: 'Trazo Neón',
+        apply: 'Probar', dictNote: 'Verifica el audio estándar en los diccionarios NIKL / Naver',
+        xray: 'Rayos X', plain: 'Simple', asp: 'Aspirada', tense: 'Tensa', letterName: 'Nombre',
+        basicV: 'Básicas (10)', complexV: 'Complejas (11)', tapHint: '¡Toca cualquier burbuja!',
+        twinsTitle: 'Gemelos Tramposos — ¡Toca y compara!',
+        s2BasicLabel: "Consonantes Básicas (14) — ¡Sonido puro 'ㅡ'!",
+        s2TenseLabel: 'Dobles / Tensas (5)',
+        s2TriadTitle: '⚡ Medidor de Poder 3x (¡Mira las partículas!)',
+        s3Horiz: '↔ Horizontal (Lado a lado)', s3Vert: '↕ Vertical (Arriba-Abajo)',
+        s3PickC: "1. Elige Consonante (¡Sonido 'ㅡ'!)", s3PickV: '2. ¡Toca Vocal para fusionar! (↔ vs ↕)',
+        s3WordsTitle: '🌟 Palabras Reales (Solo C + V)',
+        s4Unlocked: '🧲 ¡Imán Batchim desbloqueado!', s4PickB: '🧲 Pega un Batchim abajo (27 consonantes)',
+        s4PortalTitle: '🌀 Portal de 7 Sonidos (¡Los 27 Batchims llegan aquí!)',
+        s4PortalDesc: 'Al final de la sílaba, las 27 consonantes se simplifican en solo 7 sonidos cerrados (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ)!',
+        s5JumpBtn: '¡Saltar y Escuchar!',
+        s5NoLiaison: 'Sin salto de enlace — ¡pronuncia cada sílaba claro!',
+        s5Invalid: 'Escribe 2–4 sílabas coreanas (ej.: 한국어).',
+        steps: [
+          { short: 'Vocales', icon: '👄', title: 'Paso 1 · Vocales (모음)', desc: '¡Toca una vocal para ver la boca de MoMo y escuchar!' },
+          { short: 'Consonantes', icon: '🫧', title: "Paso 2 · Consonantes (¡Sonido 'ㅡ'!)", desc: '¡Escucha el sonido puro (그, 느, 드...) con partículas mágicas!' },
+          { short: 'Fusión', icon: '✨', title: 'Paso 3 · Fusión de Gelatina (C + V)', desc: '¡Choca Consonante + Vocal para fusionar sílabas (↔ y ↕)!' },
+          { short: 'Batchim', icon: '🧲', title: 'Paso 4 · Imán Batchim y 7 Portales', desc: '¡Pega una consonante final y mira qué portal se ilumina!' },
+          { short: 'Trampolín', icon: '🚀', title: 'Paso 5 · ¡Trampolín de Enlace (연음)!', desc: "¡Mira al Batchim saltar y golpear la 'ㅇ' muda hacia la siguiente sílaba!" }
+        ],
+        places: { bilabial: 'Labios', alveolar: 'Encía', palatal: 'Paladar', velar: 'Lengua atrás', glottal: 'Garganta' },
+        vTips: {
+          'ㅏ':'¡Abre grande la boca como "a"!','ㅑ':'Desliza "ya".','ㅓ':'Baja la mandíbula SIN redondear labios ("eo").','ㅕ':'Desliza "yeo".',
+          'ㅗ':'¡Redondea los labios en un pequeño círculo "o"!','ㅛ':'"yo" redondo.','ㅜ':'Frunce los labios hacia adelante ("u").','ㅠ':'"yu".',
+          'ㅡ':'¡Sonrisa plana sin redondear labios ("eu")!','ㅣ':'¡Gran sonrisa "i"!','ㅐ':'Boca abierta "ae".','ㅔ':'"e".',
+          'ㅒ':'yae','ㅖ':'ye','ㅘ':'wa','ㅙ':'wae','ㅚ':'we','ㅝ':'wo','ㅞ':'we','ㅟ':'wi','ㅢ':'ui'
+        },
+        cTips: {
+          plain: '🫧 Simple: ¡Relaja la garganta y suelta una burbuja suave de aire!',
+          asp: '💨 Aspirada: ¡Infla las mejillas y sopla una ráfaga fuerte de viento!',
+          tense: '⚡ Tensa: ¡Tensa la garganta casi SIN aire — eléctrica y seca!',
+          nasal: '🎵 Nasal/Líquida: Deja que el sonido resuene suavemente.',
+          ieung: '⭕ Héroe mudo ㅇ: ¡Es MUDA al inicio (으) y suena como "ng" abajo (Batchim)!'
+        },
+        words: {
+          '아이':'Niño','우유':'Leche','커피':'Café','버스':'Autobús','사과':'Manzana','바나나':'Plátano',
+          '부엌':'Cocina','밖':'Afuera','한국':'Corea','꽃':'Flor','물':'Agua','밤':'Noche','앞':'Frente','공':'Pelota',
+          '한국어':'Idioma coreano','밥을':'Arroz','옷이':'Ropa','먹어요':'Como','음악':'Música','할아버지':'Abuelo'
+        }
+      },
+      fr: {
+        appTitle: 'K-OS Hangul Pop!', levelBadge: 'NIV.1', subtitle: 'Labo ludique de l’alphabet coréen avec MoMo !',
+        prev: 'Préc.', next: 'Suivant', listen: 'Écouter', listenNormal: 'Normal (1.0x)', listenSlow: 'Lent (0.7x)',
+        consonant: 'Consonne', vowel: 'Voyelle', syllable: 'Fusion !', clear: 'Effacer', trace: 'Tracé Néon',
+        apply: 'Essayer', dictNote: 'Vérifiez l’audio officiel sur les dictionnaires NIKL / Naver',
+        xray: 'Rayons X', plain: 'Simple', asp: 'Aspirée', tense: 'Tendue', letterName: 'Nom',
+        basicV: 'Base (10)', complexV: 'Complexes (11)', tapHint: 'Touchez une bulle !',
+        twinsTitle: 'Jumeaux piégeux — Touchez en alternance !',
+        s2BasicLabel: "Consonnes de base (14) — Son pur 'ㅡ' !",
+        s2TenseLabel: 'Doubles / Tendues (5)',
+        s2TriadTitle: '⚡ Mesureur de puissance 3x (Regardez les particules !)',
+        s3Horiz: '↔ Horizontal (Côte à côte)', s3Vert: '↕ Vertical (Haut en bas)',
+        s3PickC: "1. Choisir Consonne (Son pur 'ㅡ' !)", s3PickV: '2. Touchez Voyelle pour fusionner ! (↔ vs ↕)',
+        s3WordsTitle: '🌟 Vrais mots coréens (C + V uniquement)',
+        s4Unlocked: '🧲 Aimant Batchim débloqué !', s4PickB: '🧲 Ajoutez un Batchim dessous (27 consonnes)',
+        s4PortalTitle: '🌀 Portail des 7 Sons (Les 27 Batchims mènent ici !)',
+        s4PortalDesc: 'En fin de syllabe, les 27 consonnes se simplifient en seulement 7 sons fermés (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ) !',
+        s5JumpBtn: 'Sauter et Écouter !',
+        s5NoLiaison: 'Pas de liaison nécessaire — prononcez clairement !',
+        s5Invalid: 'Entrez 2 à 4 syllabes coréennes (ex. : 한국어).',
+        steps: [
+          { short: 'Voyelles', icon: '👄', title: 'Étape 1 · Voyelles (모음)', desc: 'Touchez une voyelle pour voir la bouche de MoMo et écouter !' },
+          { short: 'Consonnes', icon: '🫧', title: "Étape 2 · Consonnes (Son pur 'ㅡ' !)", desc: 'Écoutez le son pur (그, 느, 드...) avec effets de particules !' },
+          { short: 'Fusion', icon: '✨', title: 'Étape 3 · Labo Fusion Gelée (C + V)', desc: 'Collisionnez Consonne + Voyelle pour former des syllabes (↔ et ↕) !' },
+          { short: 'Batchim', icon: '🧲', title: 'Étape 4 · Aimant Batchim & 7 Portails', desc: 'Collez une consonne finale et voyez quel portail s’allume !' },
+          { short: 'Trampoline', icon: '🚀', title: 'Étape 5 · Trampoline de Liaison (연음) !', desc: "Regardez le Batchim sauter et pousser le 'ㅇ' muet !" }
+        ],
+        places: { bilabial: 'Deux lèvres', alveolar: 'Gencive', palatal: 'Palais dur', velar: 'Arrière-langue', glottal: 'Gorge' },
+        vTips: {
+          'ㅏ':'Ouvrez grand la bouche : "a" !','ㅑ':'Glissez "ya".','ㅓ':'Abaissez la mâchoire SANS arrondir les lèvres ("eo").','ㅕ':'Glissez "yeo".',
+          'ㅗ':'Arrondissez les lèvres en petit cercle : "o" !','ㅛ':'"yo" arrondi.','ㅜ':'Avancez les lèvres : "ou".','ㅠ':'"you".',
+          'ㅡ':'Sourire plat sans arrondir les lèvres ("eu") !','ㅣ':'Grand sourire : "i" !','ㅐ':'Bouche ouverte "è".','ㅔ':'"é".',
+          'ㅒ':'yè','ㅖ':'yé','ㅘ':'wa','ㅙ':'wè','ㅚ':'wé','ㅝ':'wo','ㅞ':'wé','ㅟ':'wi','ㅢ':'ui'
+        },
+        cTips: {
+          plain: '🫧 Simple : Détendez la gorge et soufflez une douce bulle d’air !',
+          asp: '💨 Aspirée : Gonflez les joues et soufflez une forte rafale de vent !',
+          tense: '⚡ Tendue : Tendez la gorge presque SANS air — vif comme un éclair !',
+          nasal: '🎵 Nasale/Liquide : Laissez résonner doucement.',
+          ieung: '⭕ Héros muet ㅇ : MUET au début (으), et se prononce "ng" en bas (Batchim) !'
+        },
+        words: {
+          '아이':'Enfant','우유':'Lait','커피':'Café','버스':'Bus','사과':'Pomme','바나나':'Banane',
+          '부엌':'Cuisine','밖':'Dehors','한국':'Corée','꽃':'Fleur','물':'Eau','밤':'Nuit','앞':'Devant','공':'Ballon',
+          '한국어':'Langue coréenne','밥을':'Riz','옷이':'Vêtements','먹어요':'Mange','음악':'Musique','할아버지':'Grand-père'
+        }
+      }
+    };
+
+    /* =====================================================================
+       2. HANGUL UNICODE TABLES & LINGUISTIC DATA
+       ===================================================================== */
+    const CHOSEONG  = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+    const JUNGSEONG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+    const JONGSEONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+    const BASIC_VOWELS = ['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'];
+    const COMP_VOWELS  = ['ㅐ','ㅔ','ㅒ','ㅖ','ㅘ','ㅙ','ㅚ','ㅝ','ㅞ','ㅟ','ㅢ'];
+    const VERTICAL_VOWELS = new Set(['ㅗ','ㅛ','ㅜ','ㅠ','ㅡ']);
+
+    const BASIC_CONS = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+    const TENSE_CONS = ['ㄲ','ㄸ','ㅃ','ㅆ','ㅉ'];
+    const ASP_SET    = new Set(['ㅋ','ㅌ','ㅍ','ㅊ']);
+    const TENSE_SET  = new Set(['ㄲ','ㄸ','ㅃ','ㅆ','ㅉ']);
+    const NASAL_SET  = new Set(['ㄴ','ㅁ','ㄹ']);
+
+    const VOWEL_ROMAN = {
+      'ㅏ':'a','ㅑ':'ya','ㅓ':'eo','ㅕ':'yeo','ㅗ':'o','ㅛ':'yo','ㅜ':'u','ㅠ':'yu','ㅡ':'eu','ㅣ':'i',
+      'ㅐ':'ae','ㅔ':'e','ㅒ':'yae','ㅖ':'ye','ㅘ':'wa','ㅙ':'wae','ㅚ':'oe','ㅝ':'wo','ㅞ':'we','ㅟ':'wi','ㅢ':'ui'
+    };
+    const CHO_ROMAN = {
+      'ㄱ':'g','ㄲ':'kk','ㄴ':'n','ㄷ':'d','ㄸ':'tt','ㄹ':'r','ㅁ':'m','ㅂ':'b','ㅃ':'pp',
+      'ㅅ':'s','ㅆ':'ss','ㅇ':'','ㅈ':'j','ㅉ':'jj','ㅊ':'ch','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'h'
+    };
+    const CONS_PHONETIC = {
+      'ㄱ':'[g/k]','ㄴ':'[n]','ㄷ':'[d/t]','ㄹ':'[r/l]','ㅁ':'[m]','ㅂ':'[b/p]','ㅅ':'[s]',
+      'ㅇ':'[∅ / ng]','ㅈ':'[j]','ㅊ':'[ch]','ㅋ':"[k']",'ㅌ':"[t']",'ㅍ':"[p']",'ㅎ':'[h]',
+      'ㄲ':'[kk]','ㄸ':'[tt]','ㅃ':'[pp]','ㅆ':'[ss]','ㅉ':'[jj]'
+    };
+    const CONS_KOR_NAME = {
+      'ㄱ':'기역','ㄴ':'니은','ㄷ':'디귿','ㄹ':'리을','ㅁ':'미음','ㅂ':'비읍','ㅅ':'시옷','ㅇ':'이응',
+      'ㅈ':'지읒','ㅊ':'치읓','ㅋ':'키읔','ㅌ':'티읕','ㅍ':'피읖','ㅎ':'히읗',
+      'ㄲ':'쌍기역','ㄸ':'쌍디귿','ㅃ':'쌍비읍','ㅆ':'쌍시옷','ㅉ':'쌍지읒'
+    };
+    const CONS_PLACE = {
+      'ㅁ':'bilabial','ㅂ':'bilabial','ㅃ':'bilabial','ㅍ':'bilabial',
+      'ㄴ':'alveolar','ㄷ':'alveolar','ㄸ':'alveolar','ㅌ':'alveolar','ㄹ':'alveolar','ㅅ':'alveolar','ㅆ':'alveolar',
+      'ㅈ':'palatal','ㅉ':'palatal','ㅊ':'palatal',
+      'ㄱ':'velar','ㄲ':'velar','ㅋ':'velar',
+      'ㅇ':'glottal','ㅎ':'glottal'
+    };
+
+    // MoMo Mouth Morph Geometry + Front Lip Shape + Side-Profile X-Ray Geometry per Vowel
+    const VOWEL_MOUTH = {
+      'ㅏ': { rx: 22, ry: 20, tx: 14, ty: 8, teeth: 0.25, guide: 'drop', cue: 'wideOpen',
+             flOuterRx: 30, flOuterRy: 23, flInRx: 21, flInRy: 16, flTeeth: 0.75, flClosed: 0,
+             xrayUpper: 'M 96,112 Q 106,106 110,116 Q 102,120 94,116 Z', xrayLower: 'M 96,162 Q 106,158 110,166 Q 102,173 94,166 Z',
+             xrayT: 'M 118,166 C 142,162 174,162 198,166 L 198,180 L 118,180 Z' },
+      'ㅑ': { rx: 21, ry: 18, tx: 13, ty: 7, teeth: 0.35, guide: 'drop', cue: 'wideOpen',
+             flOuterRx: 29, flOuterRy: 21, flInRx: 20, flInRy: 14, flTeeth: 0.8, flClosed: 0,
+             xrayUpper: 'M 96,113 Q 106,107 110,117 Q 102,121 94,117 Z', xrayLower: 'M 96,160 Q 106,156 110,164 Q 102,171 94,164 Z',
+             xrayT: 'M 118,160 C 138,150 172,158 198,164 L 198,180 L 118,180 Z' },
+      'ㅓ': { rx: 16, ry: 20, tx: 10, ty: 7, teeth: 0.1, guide: 'drop', cue: 'dropJaw',
+             flOuterRx: 24, flOuterRy: 23, flInRx: 15, flInRy: 16, flTeeth: 0.5, flClosed: 0,
+             xrayUpper: 'M 96,114 Q 106,108 110,118 Q 102,122 94,118 Z', xrayLower: 'M 96,160 Q 106,156 110,164 Q 102,171 94,164 Z',
+             xrayT: 'M 122,160 C 148,148 178,144 198,152 L 198,180 L 122,180 Z' },
+      'ㅕ': { rx: 16, ry: 18, tx: 10, ty: 6, teeth: 0.15, guide: 'drop', cue: 'dropJaw',
+             flOuterRx: 24, flOuterRy: 21, flInRx: 15, flInRy: 14, flTeeth: 0.55, flClosed: 0,
+             xrayUpper: 'M 96,114 Q 106,108 110,118 Q 102,122 94,118 Z', xrayLower: 'M 96,158 Q 106,154 110,162 Q 102,169 94,162 Z',
+             xrayT: 'M 122,154 C 146,144 176,144 198,152 L 198,180 L 122,180 Z' },
+      'ㅗ': { rx: 11, ry: 11, tx: 5, ty: 3, teeth: 0, guide: 'round', cue: 'roundSmall',
+             flOuterRx: 18, flOuterRy: 18, flInRx: 9, flInRy: 9, flTeeth: 0, flClosed: 0,
+             xrayUpper: 'M 88,120 Q 102,114 108,124 Q 98,128 86,125 Z', xrayLower: 'M 88,146 Q 102,144 108,152 Q 98,158 86,152 Z',
+             xrayT: 'M 124,158 C 152,140 180,130 198,144 L 198,180 L 124,180 Z' },
+      'ㅛ': { rx: 12, ry: 12, tx: 5, ty: 3, teeth: 0, guide: 'round', cue: 'roundSmall',
+             flOuterRx: 19, flOuterRy: 19, flInRx: 10, flInRy: 10, flTeeth: 0, flClosed: 0,
+             xrayUpper: 'M 88,120 Q 102,114 108,124 Q 98,128 86,125 Z', xrayLower: 'M 88,146 Q 102,144 108,152 Q 98,158 86,152 Z',
+             xrayT: 'M 124,154 C 150,136 178,130 198,144 L 198,180 L 124,180 Z' },
+      'ㅜ': { rx: 8, ry: 8, tx: 3, ty: 2, teeth: 0, guide: 'round', cue: 'pucker',
+             flOuterRx: 15, flOuterRy: 15, flInRx: 6, flInRy: 6, flTeeth: 0, flClosed: 0,
+             xrayUpper: 'M 82,122 Q 98,116 106,126 Q 94,130 80,127 Z', xrayLower: 'M 82,142 Q 98,140 106,148 Q 94,154 80,148 Z',
+             xrayT: 'M 124,156 C 154,132 182,122 198,140 L 198,180 L 124,180 Z' },
+      'ㅠ': { rx: 9, ry: 9, tx: 3, ty: 2, teeth: 0, guide: 'round', cue: 'pucker',
+             flOuterRx: 16, flOuterRy: 16, flInRx: 7, flInRy: 7, flTeeth: 0, flClosed: 0,
+             xrayUpper: 'M 82,122 Q 98,116 106,126 Q 94,130 80,127 Z', xrayLower: 'M 82,142 Q 98,140 106,148 Q 94,154 80,148 Z',
+             xrayT: 'M 124,152 C 152,130 180,122 198,140 L 198,180 L 124,180 Z' },
+      'ㅡ': { rx: 28, ry: 6, tx: 12, ty: 2, teeth: 0.9, guide: 'wide', cue: 'flatWide',
+             flOuterRx: 36, flOuterRy: 11, flInRx: 28, flInRy: 4, flTeeth: 0.95, flClosed: 0,
+             xrayUpper: 'M 98,120 Q 108,116 112,124 Q 104,128 96,124 Z', xrayLower: 'M 98,142 Q 108,140 112,148 Q 104,152 96,146 Z',
+             xrayT: 'M 120,142 C 146,128 176,128 198,140 L 198,180 L 120,180 Z' },
+      'ㅣ': { rx: 26, ry: 9, tx: 14, ty: 4, teeth: 0.95, guide: 'wide', cue: 'smile',
+             flOuterRx: 36, flOuterRy: 14, flInRx: 28, flInRy: 7, flTeeth: 1, flClosed: 0,
+             xrayUpper: 'M 98,118 Q 108,114 112,122 Q 104,126 96,122 Z', xrayLower: 'M 98,144 Q 108,142 112,150 Q 104,154 96,148 Z',
+             xrayT: 'M 116,136 C 136,116 170,130 198,150 L 198,180 L 116,180 Z' },
+      'ㅐ': { rx: 24, ry: 16, tx: 14, ty: 6, teeth: 0.4, guide: 'drop', cue: 'wideOpen',
+             flOuterRx: 31, flOuterRy: 19, flInRx: 23, flInRy: 12, flTeeth: 0.8, flClosed: 0,
+             xrayUpper: 'M 96,114 Q 106,108 110,118 Q 102,122 94,118 Z', xrayLower: 'M 96,156 Q 106,152 110,160 Q 102,167 94,160 Z',
+             xrayT: 'M 116,154 C 138,146 172,152 198,160 L 198,180 L 116,180 Z' },
+      'ㅔ': { rx: 22, ry: 12, tx: 12, ty: 5, teeth: 0.5, guide: 'wide', cue: 'slightOpen',
+             flOuterRx: 30, flOuterRy: 16, flInRx: 22, flInRy: 9, flTeeth: 0.85, flClosed: 0,
+             xrayUpper: 'M 96,116 Q 106,110 110,120 Q 102,124 94,120 Z', xrayLower: 'M 96,152 Q 106,148 110,156 Q 102,162 94,156 Z',
+             xrayT: 'M 116,148 C 138,136 172,146 198,156 L 198,180 L 116,180 Z' }
+    };
+
+    // X-Ray Tongue Paths per Place of Articulation (aligned to Side-Profile SVG)
+    const XRAY_PLACE_TONGUE = {
+      bilabial: 'M 114,158 C 138,152 172,152 198,158 L 198,180 L 114,180 Z',
+      alveolar: 'M 116,120 C 128,106 164,142 198,156 L 198,180 L 116,180 Z',
+      palatal:  'M 118,148 C 140,104 170,108 198,150 L 198,180 L 118,180 Z',
+      velar:    'M 120,160 C 146,150 174,108 194,110 L 198,180 L 120,180 Z',
+      glottal:  'M 118,158 C 142,152 174,152 198,158 L 198,180 L 118,180 Z'
+    };
+
+    const TRIAD_LIST = [
+      ['ㄱ','ㅋ','ㄲ'],
+      ['ㄷ','ㅌ','ㄸ'],
+      ['ㅂ','ㅍ','ㅃ'],
+      ['ㅈ','ㅊ','ㅉ'],
+      ['ㅅ','ㅆ']
+    ];
+
+    const S3_REAL_WORDS = [
+      { word: '아이', emoji: '👶', roman: 'a-i' },
+      { word: '우유', emoji: '🥛', roman: 'u-yu' },
+      { word: '커피', emoji: '☕', roman: 'keo-pi' },
+      { word: '버스', emoji: '🚌', roman: 'beo-seu' },
+      { word: '사과', emoji: '🍎', roman: 'sa-gwa' },
+      { word: '바나나', emoji: '🍌', roman: 'ba-na-na' }
+    ];
+
+    const BATCHIM_PORTALS = [
+      { rep: 'ㄱ', roman: 'k',  color: 'btn-blue',   bg: 'bg-duo-blueLight',   border: 'border-duo-blue',   members: ['ㄱ','ㅋ','ㄲ','ㄳ','ㄺ'], exWord: '부엌', exPron: '부억', extra: '밖 → [박]' },
+      { rep: 'ㄴ', roman: 'n',  color: 'btn-green',  bg: 'bg-duo-greenLight',  border: 'border-duo-green',  members: ['ㄴ','ㄵ','ㄶ'], exWord: '한국', exPron: '한국', extra: '' },
+      { rep: 'ㄷ', roman: 't',  color: 'btn-orange', bg: 'bg-duo-orangeLight', border: 'border-duo-orange', members: ['ㄷ','ㅌ','ㅅ','ㅆ','ㅈ','ㅊ','ㅎ'], exWord: '꽃', exPron: '꼳', extra: '옷 → [옫]' },
+      { rep: 'ㄹ', roman: 'l',  color: 'btn-purple', bg: 'bg-duo-purpleLight', border: 'border-duo-purple', members: ['ㄹ','ㄼ','ㄽ','ㄾ','ㅀ'], exWord: '물', exPron: '물', extra: '' },
+      { rep: 'ㅁ', roman: 'm',  color: 'btn-pink',   bg: 'bg-duo-pinkLight',   border: 'border-duo-pink',   members: ['ㅁ','ㄻ'], exWord: '밤', exPron: '밤', extra: '' },
+      { rep: 'ㅂ', roman: 'p',  color: 'btn-red',    bg: 'bg-duo-redLight',    border: 'border-duo-red',    members: ['ㅂ','ㅍ','ㅄ','ㄿ'], exWord: '앞', exPron: '압', extra: '' },
+      { rep: 'ㅇ', roman: 'ng', color: 'btn-yellow', bg: 'bg-duo-yellowLight', border: 'border-duo-yellow', members: ['ㅇ'], exWord: '공', exPron: '공', extra: '' }
+    ];
+
+    const DOUBLE_BATCHIM_SPLIT = {
+      'ㄳ':['ㄱ','ㅅ'], 'ㄵ':['ㄴ','ㅈ'], 'ㄶ':['ㄴ','ㅎ'], 'ㄺ':['ㄹ','ㄱ'],
+      'ㄻ':['ㄹ','ㅁ'], 'ㄼ':['ㄹ','ㅂ'], 'ㄽ':['ㄹ','ㅅ'], 'ㄾ':['ㄹ','ㅌ'],
+      'ㄿ':['ㄹ','ㅍ'], 'ㅀ':['ㄹ','ㅎ'], 'ㅄ':['ㅂ','ㅅ']
+    };
+
+    const LIAISON_PRESETS = ['한국어', '밥을', '옷이', '먹어요', '음악', '할아버지'];
+
+    /* =====================================================================
+       3. APP STATE
+       ===================================================================== */
+    const state = {
+      lang: 'en',
+      step: 1,
+      xp: 0,
+      sfxEnabled: true,
+      xrayOn: false,
+      s1Group: 'basic',
+      s1Vowel: 'ㅏ',
+      s2Cons: 'ㄱ',
+      s2TriadIdx: 0,
+      s3Cho: 'ㄱ',
+      s3Jung: 'ㅏ',
+      neonTraceOn: false,
+      s4Cho: 'ㅎ',
+      s4Jung: 'ㅏ',
+      s4Jong: 'ㄴ',
+      s4PortalRep: 'ㄴ',
+      s5Word: '한국어',
+      s5Animating: false
+    };
+
+    function T() { return I18N[state.lang] || I18N.en; }
+
+    function composeHangul(cho, jung, jong = '') {
+      const ci = CHOSEONG.indexOf(cho);
+      const ji = JUNGSEONG.indexOf(jung);
+      const fi = JONGSEONG.indexOf(jong);
+      if (ci < 0 || ji < 0 || fi < 0) return cho + jung + jong;
+      return String.fromCharCode(0xAC00 + ci * 588 + ji * 28 + fi);
+    }
+
+    function decomposeHangul(ch) {
+      const code = ch.charCodeAt(0);
+      if (code < 0xAC00 || code > 0xD7A3) return null;
+      const offset = code - 0xAC00;
+      const ci = Math.floor(offset / 588);
+      const ji = Math.floor((offset % 588) / 28);
+      const fi = offset % 28;
+      return { cho: CHOSEONG[ci], jung: JUNGSEONG[ji], jong: JONGSEONG[fi] };
+    }
+
+    function getNiklUrl(word) {
+      return `https://krdict.korean.go.kr/eng/dicSearch/search?nation=eng&nationCode=6&ParaWordNo=&mainSearchWord=${encodeURIComponent(word)}`;
+    }
+    function getNaverUrl(word) {
+      return `https://ko.dict.naver.com/#/search?query=${encodeURIComponent(word)}`;
+    }
+
+    /* =====================================================================
+       4. WEB AUDIO API CUTE UI SOUND SYNTHESIZER
+       ===================================================================== */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!state.sfxEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'pop') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.085);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.12);
+        } else if (type === 'boing') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.28);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.31);
+        } else if (type === 'chime') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+            gain.gain.setValueAtTime(0.11, now + idx * 0.045);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.22);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + idx * 0.045); osc.stop(now + idx * 0.045 + 0.24);
+          });
+        } else if (type === 'whoosh') {
+          const bufferSize = ctx.sampleRate * 0.22;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1200, now);
+          filter.frequency.exponentialRampToValueAtTime(3200, now + 0.2);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+          noise.start(now);
+        } else if (type === 'zap') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.11);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.13);
+        } else if (type === 'jump') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.22);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.27);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSfx() {
+      state.sfxEnabled = !state.sfxEnabled;
+      document.getElementById('btn-sfx-toggle').textContent = state.sfxEnabled ? '🔔' : '🔕';
+      if (state.sfxEnabled) playSfx('pop');
+    }
+
+    /* =====================================================================
+       5. GAMIFIED XP & FLOATING "+10 XP" ANIMATION
+       ===================================================================== */
+    function awardXP(amount = 5, anchorEl = null) {
+      state.xp += amount;
+      const xpEl = document.getElementById('xp-count');
+      xpEl.textContent = state.xp;
+      const pill = document.getElementById('xp-pill');
+      pill.classList.remove('scale-110');
+      void pill.offsetWidth;
+      pill.classList.add('scale-110', 'transition-transform');
+      setTimeout(() => pill.classList.remove('scale-110'), 180);
+
+      // Spawn floating +XP badge
+      const layer = document.getElementById('floating-xp-layer');
+      const badge = document.createElement('div');
+      let x = window.innerWidth * 0.5;
+      let y = 140;
+      if (anchorEl) {
+        const r = anchorEl.getBoundingClientRect();
+        x = r.left + r.width / 2;
+        y = r.top + 16;
+      }
+      badge.style.left = `${x}px`;
+      badge.style.top = `${y}px`;
+      badge.className = 'fixed px-3 py-1 rounded-full bg-duo-yellow text-amber-950 border-2 border-duo-yellowDark font-black text-xs shadow-md xp-float';
+      badge.textContent = `+${amount} XP ⭐`;
+      layer.appendChild(badge);
+      setTimeout(() => badge.remove(), 1100);
+    }
+
+    /* =====================================================================
+       6. KOREAN TTS ENGINE (STANDARD KOREAN)
+       ===================================================================== */
+    let cachedKoVoice = null;
+    function loadKoreanVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      cachedKoVoice = voices.find(v => v.lang === 'ko-KR') || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ko')) || null;
+    }
+    if ('speechSynthesis' in window) {
+      loadKoreanVoice();
+      window.speechSynthesis.onvoiceschanged = loadKoreanVoice;
+    }
+
+    function speakKorean(text, rate = 1.0) {
+      if (!text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ko-KR';
+        utter.rate = rate;
+        utter.pitch = 1.05;
+        if (cachedKoVoice) utter.voice = cachedKoVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function speakVowel(v, rate = 1.0) {
+      speakKorean(composeHangul('ㅇ', v, ''), rate);
+    }
+
+    // CRITICAL: Consonants ALWAYS play their PURE 'ㅡ' sound (그, 느, 드, 르, 므, 브, 스...)
+    function speakConsonantPure(c, rate = 1.0) {
+      speakKorean(composeHangul(c, 'ㅡ', ''), rate);
+    }
+
+    function speakConsonantName(c) {
+      playSfx('pop');
+      speakKorean(CONS_KOR_NAME[c] || c, 0.95);
+    }
+
+    function replayCurrentMomoSound(rate) {
+      if (state.step === 1) {
+        playSfx('pop');
+        speakVowel(state.s1Vowel, rate);
+        triggerMoMoAnimation('squish');
+        spawnParticles('bubble', 10);
+      } else if (state.step === 2) {
+        triggerConsonantFeedback(state.s2Cons, rate);
+      }
+    }
+
+    /* =====================================================================
+       7. SYNESTHESIA PARTICLE PHYSICS ENGINE (CANVAS)
+       ===================================================================== */
+    let pCanvas, pCtx;
+    let particles = [];
+    let pAnimFrame = null;
+
+    function initParticleCanvas() {
+      pCanvas = document.getElementById('particle-canvas');
+      if (!pCanvas) return;
+      const rect = pCanvas.parentElement.getBoundingClientRect();
+      pCanvas.width = rect.width || 320;
+      pCanvas.height = rect.height || 256;
+      pCtx = pCanvas.getContext('2d');
+      if (!pAnimFrame) animateParticles();
+    }
+
+    function spawnParticles(mode, count = 18) {
+      if (!pCanvas) return;
+      const w = pCanvas.width;
+      const h = pCanvas.height;
+      const cx = w * 0.5;
+      const cy = h * 0.58;
+
+      for (let i = 0; i < count; i++) {
+        if (mode === 'bubble') {
+          particles.push({
+            kind: 'bubble',
+            x: cx + (Math.random() - 0.5) * 110,
+            y: cy + (Math.random() - 0.5) * 40,
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: -1.4 - Math.random() * 2.2,
+            r: 5 + Math.random() * 9,
+            life: 1,
+            decay: 0.015 + Math.random() * 0.01,
+            color: Math.random() > 0.4 ? '#1CB0F6' : '#58CC02'
+          });
+        } else if (mode === 'wind') {
+          const colors = ['#FF9600', '#FFC800', '#FF6B9D', '#1CB0F6', '#58CC02'];
+          particles.push({
+            kind: i % 3 === 0 ? 'streak' : 'confetti',
+            x: cx - 10 + (Math.random() - 0.5) * 30,
+            y: cy + (Math.random() - 0.5) * 65,
+            vx: (Math.random() > 0.5 ? 1 : -1) * (4.5 + Math.random() * 5.5),
+            vy: (Math.random() - 0.5) * 3.2,
+            size: 6 + Math.random() * 7,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.35,
+            life: 1,
+            decay: 0.02 + Math.random() * 0.014,
+            color: colors[i % colors.length]
+          });
+        } else if (mode === 'spark') {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 4.5;
+          particles.push({
+            kind: 'spark',
+            x: cx + (Math.random() - 0.5) * 50,
+            y: cy + (Math.random() - 0.5) * 50,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 10 + Math.random() * 10,
+            life: 1,
+            decay: 0.032 + Math.random() * 0.02,
+            color: Math.random() > 0.35 ? '#FFC800' : '#FF4B4B'
+          });
+        }
+      }
+    }
+
+    function animateParticles() {
+      pAnimFrame = requestAnimationFrame(animateParticles);
+      if (!pCtx || !pCanvas) return;
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        pCtx.save();
+        pCtx.globalAlpha = Math.max(0, p.life);
+
+        if (p.kind === 'bubble') {
+          pCtx.beginPath();
+          pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          pCtx.fillStyle = p.color + '33';
+          pCtx.fill();
+          pCtx.lineWidth = 2;
+          pCtx.strokeStyle = p.color;
+          pCtx.stroke();
+          pCtx.beginPath();
+          pCtx.arc(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.25, 0, Math.PI * 2);
+          pCtx.fillStyle = '#FFFFFF';
+          pCtx.fill();
+        } else if (p.kind === 'confetti') {
+          pCtx.translate(p.x, p.y);
+          pCtx.rotate(p.rot);
+          p.rot += p.vrot;
+          pCtx.fillStyle = p.color;
+          pCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        } else if (p.kind === 'streak') {
+          pCtx.strokeStyle = '#FF9600';
+          pCtx.lineWidth = 3;
+          pCtx.lineCap = 'round';
+          pCtx.beginPath();
+          pCtx.moveTo(p.x, p.y);
+          pCtx.lineTo(p.x - p.vx * 3.5, p.y - p.vy * 1.5);
+          pCtx.stroke();
+        } else if (p.kind === 'spark') {
+          pCtx.strokeStyle = p.color;
+          pCtx.lineWidth = 3;
+          pCtx.lineCap = 'round';
+          pCtx.lineJoin = 'round';
+          pCtx.beginPath();
+          pCtx.moveTo(p.x - p.size * 0.4, p.y - p.size * 0.5);
+          pCtx.lineTo(p.x + p.size * 0.1, p.y);
+          pCtx.lineTo(p.x - p.size * 0.1, p.y);
+          pCtx.lineTo(p.x + p.size * 0.4, p.y + p.size * 0.5);
+          pCtx.stroke();
+        }
+        pCtx.restore();
+      }
+    }
+
+    /* =====================================================================
+       8. MOMO MASCOT & X-RAY VISION ENGINE
+       ===================================================================== */
+    function triggerMoMoAnimation(animType) {
+      const wrap = document.getElementById('momo-wrapper');
+      wrap.classList.remove('momo-squish', 'momo-tense-shake', 'momo-puff');
+      void wrap.offsetWidth;
+      if (animType === 'squish') wrap.classList.add('momo-squish');
+      else if (animType === 'shake') wrap.classList.add('momo-tense-shake');
+      else if (animType === 'puff') wrap.classList.add('momo-puff');
+    }
+
+    function toggleXRay() {
+      state.xrayOn = !state.xrayOn;
+      playSfx('boing');
+      applyXRayVisuals();
+      if (state.step === 1) updateMoMoForVowel(state.s1Vowel);
+      if (state.step === 2) updateMoMoForConsonant(state.s2Cons);
+    }
+
+    function applyXRayVisuals() {
+      const btn = document.getElementById('btn-xray');
+      const momoWrap = document.getElementById('momo-wrapper');
+      const xrayWrap = document.getElementById('momo-xray-wrapper');
+      const stage = document.getElementById('momo-stage');
+      const placePill = document.getElementById('xray-place-pill');
+      const airPill = document.getElementById('xray-air-pill');
+
+      if (state.xrayOn) {
+        btn.className = 'btn-3d btn-blue px-3 py-1.5 rounded-2xl text-xs font-black flex items-center gap-1.5';
+        momoWrap.classList.add('hidden');
+        xrayWrap.classList.remove('hidden');
+        stage.className = 'relative rounded-3xl bg-gradient-to-b from-slate-900 via-sky-950 to-slate-900 border-2 border-duo-blue h-64 flex items-center justify-center overflow-hidden transition-colors duration-300';
+        placePill.classList.remove('hidden');
+        airPill.classList.remove('hidden');
+      } else {
+        btn.className = 'btn-3d btn-white px-3 py-1.5 rounded-2xl text-xs font-black flex items-center gap-1.5';
+        momoWrap.classList.remove('hidden');
+        xrayWrap.classList.add('hidden');
+        stage.className = 'relative rounded-3xl bg-gradient-to-b from-sky-50 via-white to-lime-50 border-2 border-slate-200/80 h-64 flex items-center justify-center overflow-hidden transition-colors duration-300';
+        placePill.classList.add('hidden');
+        airPill.classList.add('hidden');
+      }
+    }
+
+    function updateFrontLipCard({ outerRx, outerRy, inRx, inRy, teethOp, closedOp, guide, cueKey }) {
+      const t = T();
+      const cues = t.lipCues || I18N.en.lipCues;
+      document.getElementById('front-lip-outer').setAttribute('rx', outerRx);
+      document.getElementById('front-lip-outer').setAttribute('ry', outerRy);
+      document.getElementById('front-lip-inner').setAttribute('rx', inRx);
+      document.getElementById('front-lip-inner').setAttribute('ry', inRy);
+      document.getElementById('front-lip-teeth').setAttribute('opacity', teethOp);
+      document.getElementById('front-lip-tongue').setAttribute('opacity', inRy > 6 ? '0.9' : '0');
+      document.getElementById('front-lip-closed-line').setAttribute('opacity', closedOp);
+
+      ['wide', 'round', 'drop'].forEach(g => {
+        document.getElementById('lip-guide-' + g).setAttribute('opacity', guide === g ? '1' : '0');
+      });
+      document.getElementById('front-lip-cue').textContent = cues[cueKey] || cues.slightOpen;
+    }
+
+    function resetXRayHighlights() {
+      ['bilabial','alveolar','palatal','velar'].forEach(p => {
+        document.getElementById('xray-hl-' + p).setAttribute('opacity', '0');
+      });
+      document.getElementById('xray-cord-glow').classList.remove('xray-cord-buzz');
+      document.getElementById('xray-cord-glow').setAttribute('opacity', '0.2');
+      document.getElementById('xray-blast-group').setAttribute('opacity', '0');
+      document.getElementById('xray-nasal-air-group').setAttribute('opacity', '0');
+      document.getElementById('xray-tense-block').setAttribute('opacity', '0');
+      document.getElementById('xray-nasal-cavity').setAttribute('opacity', '0.22');
+      document.getElementById('xray-oral-air-group').setAttribute('opacity', '1');
+      const stream = document.getElementById('xray-air-stream');
+      stream.classList.remove('xray-air-fast');
+      stream.classList.add('xray-air-flow');
+    }
+
+    function updateMoMoForVowel(v) {
+      const t = T();
+      const m = VOWEL_MOUTH[v] || VOWEL_MOUTH['ㅏ'];
+      document.getElementById('momo-mouth-outer').setAttribute('rx', m.rx);
+      document.getElementById('momo-mouth-outer').setAttribute('ry', m.ry);
+      document.getElementById('momo-mouth-tongue').setAttribute('rx', m.tx);
+      document.getElementById('momo-mouth-tongue').setAttribute('ry', m.ty);
+      document.getElementById('momo-mouth-teeth').setAttribute('opacity', m.teeth);
+
+      // Relax cheeks
+      document.getElementById('momo-cheek-l').setAttribute('rx', 13);
+      document.getElementById('momo-cheek-r').setAttribute('rx', 13);
+
+      // Update Front Lip Shape Card
+      updateFrontLipCard({
+        outerRx: m.flOuterRx, outerRy: m.flOuterRy,
+        inRx: m.flInRx, inRy: m.flInRy,
+        teethOp: m.flTeeth, closedOp: m.flClosed,
+        guide: m.guide, cueKey: m.cue
+      });
+
+      // X-Ray side-profile lips, tongue & smooth vocal airflow
+      resetXRayHighlights();
+      document.getElementById('xray-upper-lip').setAttribute('d', m.xrayUpper);
+      document.getElementById('xray-lower-lip').setAttribute('d', m.xrayLower);
+      document.getElementById('xray-tongue').setAttribute('d', m.xrayT);
+      document.getElementById('xray-cord-glow').setAttribute('opacity', '0.78');
+      document.getElementById('xray-cord-glow').classList.add('xray-cord-buzz');
+      document.getElementById('xray-air-stream').setAttribute('stroke', '#4ADE80');
+      document.getElementById('xray-air-head').setAttribute('stroke', '#4ADE80');
+      document.getElementById('xray-air-pill').className = 'hidden absolute top-2.5 left-3 z-30 px-2.5 py-1 rounded-full bg-duo-green text-white text-[11px] font-black shadow-sm flex items-center gap-1';
+      if (state.xrayOn) document.getElementById('xray-air-pill').classList.remove('hidden');
+      document.getElementById('xray-air-text').textContent = t.airSoft || I18N.en.airSoft;
+      document.getElementById('xray-place-pill').textContent = `👄 ${composeHangul('ㅇ', v, '')} [${VOWEL_ROMAN[v] || ''}]`;
+    }
+
+    function updateMoMoForConsonant(c) {
+      const t = T();
+      const isAsp = ASP_SET.has(c);
+      const isTense = TENSE_SET.has(c);
+      const isNasal = c === 'ㄴ' || c === 'ㅁ';
+      const isBilabial = CONS_PLACE[c] === 'bilabial';
+      const placeKey = CONS_PLACE[c] || 'velar';
+
+      // Morph MoMo normal mouth & cheeks
+      const mouthOuter = document.getElementById('momo-mouth-outer');
+      const mouthTongue = document.getElementById('momo-mouth-tongue');
+      const mouthTeeth = document.getElementById('momo-mouth-teeth');
+      const cheekL = document.getElementById('momo-cheek-l');
+      const cheekR = document.getElementById('momo-cheek-r');
+
+      if (isAsp) {
+        mouthOuter.setAttribute('rx', 14); mouthOuter.setAttribute('ry', 14);
+        mouthTongue.setAttribute('rx', 6); mouthTongue.setAttribute('ry', 3);
+        mouthTeeth.setAttribute('opacity', '0');
+        cheekL.setAttribute('rx', 20); cheekR.setAttribute('rx', 20);
+      } else if (isTense) {
+        mouthOuter.setAttribute('rx', 24); mouthOuter.setAttribute('ry', 6);
+        mouthTongue.setAttribute('rx', 8); mouthTongue.setAttribute('ry', 2);
+        mouthTeeth.setAttribute('opacity', '0.95');
+        cheekL.setAttribute('rx', 11); cheekR.setAttribute('rx', 11);
+      } else {
+        mouthOuter.setAttribute('rx', 22); mouthOuter.setAttribute('ry', 9);
+        mouthTongue.setAttribute('rx', 10); mouthTongue.setAttribute('ry', 3);
+        mouthTeeth.setAttribute('opacity', '0.6');
+        cheekL.setAttribute('rx', 13); cheekR.setAttribute('rx', 13);
+      }
+
+      // Update Front Lip Shape Card for Consonant
+      if (isBilabial) {
+        updateFrontLipCard({
+          outerRx: 32, outerRy: 12, inRx: 0, inRy: 0,
+          teethOp: 0, closedOp: 1, guide: '', cueKey: 'lipsClosed'
+        });
+      } else {
+        updateFrontLipCard({
+          outerRx: 34, outerRy: 12, inRx: 26, inRy: 5,
+          teethOp: 0.9, closedOp: 0, guide: 'wide', cueKey: 'flatWide'
+        });
+      }
+
+      // Side-Profile X-Ray Lips, Tongue & Animated Airflow
+      resetXRayHighlights();
+      if (isBilabial) {
+        // Lips touching tightly!
+        document.getElementById('xray-upper-lip').setAttribute('d', 'M 94,128 Q 104,122 109,132 Q 100,136 92,134 Z');
+        document.getElementById('xray-lower-lip').setAttribute('d', 'M 94,136 Q 104,134 109,142 Q 100,148 92,140 Z');
+      } else {
+        document.getElementById('xray-upper-lip').setAttribute('d', 'M 96,118 Q 106,112 110,122 Q 102,126 94,122 Z');
+        document.getElementById('xray-lower-lip').setAttribute('d', 'M 96,150 Q 106,146 110,154 Q 102,160 94,154 Z');
+      }
+
+      document.getElementById('xray-tongue').setAttribute('d', XRAY_PLACE_TONGUE[placeKey]);
+      if (placeKey !== 'glottal') {
+        document.getElementById('xray-hl-' + placeKey).setAttribute('opacity', '0.92');
+      }
+
+      const stream = document.getElementById('xray-air-stream');
+      const head = document.getElementById('xray-air-head');
+      const cordGlow = document.getElementById('xray-cord-glow');
+      const airPill = document.getElementById('xray-air-pill');
+      const airText = document.getElementById('xray-air-text');
+
+      if (isAsp) {
+        stream.setAttribute('stroke', '#FF9600');
+        head.setAttribute('stroke', '#FF9600');
+        stream.classList.remove('xray-air-flow');
+        stream.classList.add('xray-air-fast');
+        document.getElementById('xray-blast-group').setAttribute('opacity', '1');
+        airPill.className = 'absolute top-2.5 left-3 z-30 px-2.5 py-1 rounded-full bg-duo-orange text-white text-[11px] font-black shadow-sm flex items-center gap-1';
+        airText.textContent = t.airStrong || I18N.en.airStrong;
+      } else if (isTense) {
+        document.getElementById('xray-oral-air-group').setAttribute('opacity', '0.18');
+        document.getElementById('xray-tense-block').setAttribute('opacity', '1');
+        cordGlow.setAttribute('opacity', '0.95');
+        cordGlow.classList.add('xray-cord-buzz');
+        airPill.className = 'absolute top-2.5 left-3 z-30 px-2.5 py-1 rounded-full bg-duo-red text-white text-[11px] font-black shadow-sm flex items-center gap-1';
+        airText.textContent = t.airZero || I18N.en.airZero;
+      } else if (isNasal) {
+        document.getElementById('xray-oral-air-group').setAttribute('opacity', '0.15');
+        document.getElementById('xray-nasal-cavity').setAttribute('opacity', '0.75');
+        document.getElementById('xray-nasal-air-group').setAttribute('opacity', '1');
+        cordGlow.setAttribute('opacity', '0.8');
+        cordGlow.classList.add('xray-cord-buzz');
+        airPill.className = 'absolute top-2.5 left-3 z-30 px-2.5 py-1 rounded-full bg-duo-green text-white text-[11px] font-black shadow-sm flex items-center gap-1';
+        airText.textContent = t.airNasal || I18N.en.airNasal;
+      } else {
+        stream.setAttribute('stroke', '#38BDF8');
+        head.setAttribute('stroke', '#38BDF8');
+        airPill.className = 'absolute top-2.5 left-3 z-30 px-2.5 py-1 rounded-full bg-duo-blue text-white text-[11px] font-black shadow-sm flex items-center gap-1';
+        airText.textContent = t.airSoft || I18N.en.airSoft;
+        if (c === 'ㄹ') {
+          cordGlow.setAttribute('opacity', '0.75');
+          cordGlow.classList.add('xray-cord-buzz');
+        }
+      }
+      if (!state.xrayOn) airPill.classList.add('hidden');
+      document.getElementById('xray-place-pill').textContent = `🩻 ${t.places[placeKey]}`;
+    }
+
+    function triggerConsonantFeedback(c, rate = 1.0) {
+      speakConsonantPure(c, rate);
+      if (ASP_SET.has(c)) {
+        playSfx('whoosh');
+        triggerMoMoAnimation('puff');
+        spawnParticles('wind', 24);
+      } else if (TENSE_SET.has(c)) {
+        playSfx('zap');
+        triggerMoMoAnimation('shake');
+        spawnParticles('spark', 18);
+      } else {
+        playSfx('pop');
+        triggerMoMoAnimation('squish');
+        spawnParticles('bubble', 14);
+      }
+    }
+
+    /* =====================================================================
+       9. LANGUAGE & 5-STEP NAVIGATION
+       ===================================================================== */
+    function changeLanguage(lang) {
+      state.lang = lang;
+      playSfx('pop');
+      applyTranslations();
+      renderCurrentStep();
+    }
+
+    function applyTranslations() {
+      const t = T();
+      document.getElementById('ui-app-title').textContent = t.appTitle;
+      document.getElementById('ui-level-badge').textContent = t.levelBadge;
+      document.getElementById('ui-app-subtitle').textContent = t.subtitle;
+      document.getElementById('ui-xray-label').textContent = t.xray;
+      document.getElementById('ui-front-lip-label').textContent = t.frontLip || I18N.en.frontLip;
+
+      document.querySelectorAll('.ui-lbl-prev').forEach(e => e.textContent = t.prev);
+      document.querySelectorAll('.ui-lbl-next').forEach(e => e.textContent = t.next);
+      document.querySelectorAll('.ui-lbl-listen').forEach(e => e.textContent = t.listen);
+      document.querySelectorAll('.ui-lbl-listen-normal').forEach(e => e.textContent = t.listenNormal);
+      document.querySelectorAll('.ui-lbl-listen-slow').forEach(e => e.textContent = t.listenSlow);
+      document.querySelectorAll('.ui-lbl-cons').forEach(e => e.textContent = t.consonant);
+      document.querySelectorAll('.ui-lbl-vowel').forEach(e => e.textContent = t.vowel);
+      document.querySelectorAll('.ui-lbl-syllable').forEach(e => e.textContent = t.syllable);
+      document.querySelectorAll('.ui-cat-plain').forEach(e => e.textContent = t.plain);
+      document.querySelectorAll('.ui-cat-asp').forEach(e => e.textContent = t.asp);
+      document.querySelectorAll('.ui-cat-tense').forEach(e => e.textContent = t.tense);
+      document.querySelectorAll('.ui-lbl-letter-name').forEach(e => e.textContent = t.letterName);
+      document.querySelectorAll('.ui-dict-note').forEach(e => e.textContent = t.dictNote);
+
+      document.getElementById('s1-tab-basic').textContent = t.basicV;
+      document.getElementById('s1-tab-compound').textContent = t.complexV;
+      document.getElementById('ui-s1-tap-hint').textContent = t.tapHint;
+      document.getElementById('ui-s1-twins-title').innerHTML = `<span>👯</span> <span>${t.twinsTitle}</span>`;
+
+      document.getElementById('ui-s2-basic-label').textContent = t.s2BasicLabel;
+      document.getElementById('ui-s2-tense-label').textContent = t.s2TenseLabel;
+      document.getElementById('ui-s2-triad-title').textContent = t.s2TriadTitle;
+
+      document.getElementById('ui-s3-trace-btn').textContent = t.trace;
+      document.getElementById('ui-s3-clear').textContent = t.clear;
+      document.getElementById('ui-s3-pick-c').textContent = t.s3PickC;
+      document.getElementById('ui-s3-pick-v').textContent = t.s3PickV;
+      document.getElementById('ui-s3-words-title').textContent = t.s3WordsTitle;
+
+      document.getElementById('ui-s4-unlocked-badge').textContent = t.s4Unlocked;
+      document.getElementById('ui-s4-pick-b').textContent = t.s4PickB;
+      document.getElementById('ui-s4-portal-title').textContent = t.s4PortalTitle;
+      document.getElementById('ui-s4-portal-desc').textContent = t.s4PortalDesc;
+
+      document.getElementById('ui-s5-apply').textContent = t.apply;
+      document.getElementById('ui-s5-jump-btn').textContent = t.s5JumpBtn;
+
+      renderStepper();
+    }
+
+    function renderStepper() {
+      const t = T();
+      const nav = document.getElementById('stepper-nav');
+      const colors = ['btn-green', 'btn-blue', 'btn-pink', 'btn-purple', 'btn-orange'];
+      nav.innerHTML = t.steps.map((st, idx) => {
+        const num = idx + 1;
+        const active = num === state.step;
+        const done = num < state.step;
+        const cls = active
+          ? colors[idx]
+          : (done ? 'bg-duo-greenLight text-duo-greenDark border-2 border-duo-green/40 border-b-4' : 'btn-white text-slate-500');
+        return `
+          <button onclick="goStep(${num})"
+            class="btn-3d flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-black shrink-0 ${cls}">
+            <span>${done ? '✅' : st.icon}</span>
+            <span>${num}. ${st.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function goStep(stepNum) {
+      if (stepNum < 1 || stepNum > 5) return;
+      state.step = stepNum;
+      playSfx('pop');
+      renderCurrentStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentStep() {
+      const t = T();
+      const stInfo = t.steps[state.step - 1];
+      document.getElementById('step-icon-badge').textContent = stInfo.icon;
+      document.getElementById('step-pill').textContent = `STEP ${state.step} / 5`;
+      document.getElementById('step-heading').textContent = stInfo.title;
+      document.getElementById('step-desc').textContent = stInfo.desc;
+
+      ['btn-prev-top','btn-prev-bottom'].forEach(id => document.getElementById(id).disabled = state.step === 1);
+      ['btn-next-top','btn-next-bottom'].forEach(id => document.getElementById(id).disabled = state.step === 5);
+
+      const momoSection = document.getElementById('view-momo-steps');
+      const p1 = document.getElementById('panel-step-1');
+      const p2 = document.getElementById('panel-step-2');
+      const s3 = document.getElementById('view-step-3');
+      const s4 = document.getElementById('view-step-4');
+      const s5 = document.getElementById('view-step-5');
+
+      momoSection.classList.add('hidden');
+      p1.classList.add('hidden'); p2.classList.add('hidden');
+      s3.classList.add('hidden'); s4.classList.add('hidden'); s5.classList.add('hidden');
+
+      renderStepper();
+
+      if (state.step === 1) {
+        momoSection.classList.remove('hidden');
+        p1.classList.remove('hidden');
+        setTimeout(initParticleCanvas, 30);
+        renderStep1();
+      } else if (state.step === 2) {
+        momoSection.classList.remove('hidden');
+        p2.classList.remove('hidden');
+        setTimeout(initParticleCanvas, 30);
+        renderStep2();
+      } else if (state.step === 3) {
+        s3.classList.remove('hidden');
+        renderStep3(false);
+        if (state.neonTraceOn) setTimeout(resizeNeonCanvas, 40);
+      } else if (state.step === 4) {
+        s4.classList.remove('hidden');
+        renderStep4(false);
+      } else if (state.step === 5) {
+        s5.classList.remove('hidden');
+        renderStep5();
+      }
+    }
+
+    /* =====================================================================
+       10. STEP 1: VOWELS
+       ===================================================================== */
+    function switchVowelGroup(group) {
+      state.s1Group = group;
+      state.s1Vowel = group === 'basic' ? 'ㅏ' : 'ㅐ';
+      playSfx('pop');
+      renderStep1();
+      speakVowel(state.s1Vowel, 1.0);
+    }
+
+    function selectVowel(v, btnEl) {
+      state.s1Vowel = v;
+      if (BASIC_VOWELS.includes(v)) state.s1Group = 'basic';
+      else state.s1Group = 'compound';
+      playSfx('pop');
+      renderStep1();
+      triggerMoMoAnimation('squish');
+      spawnParticles('bubble', 12);
+      speakVowel(v, 1.0);
+      awardXP(5, btnEl);
+    }
+
+    function renderStep1() {
+      const t = T();
+      const v = state.s1Vowel;
+      const syl = composeHangul('ㅇ', v, '');
+
+      // Update MoMo hero info
+      document.getElementById('momo-badge-tag').textContent = '👄 MoMo · Vowels';
+      document.getElementById('momo-badge-tag').className = 'px-3 py-1 rounded-full text-xs font-black bg-duo-greenLight text-duo-greenDark border border-duo-green/30';
+      document.getElementById('momo-big-char').textContent = v;
+      document.getElementById('momo-big-char').className = 'font-kr text-5xl text-duo-green leading-none';
+      document.getElementById('momo-sound-pill').textContent = `🔊 ${syl}`;
+      document.getElementById('momo-ipa-badge').textContent = `[${VOWEL_ROMAN[v] || ''}]`;
+      document.getElementById('momo-cons-name-row').classList.add('hidden');
+      document.getElementById('momo-tip-text').textContent = t.vTips[v] || '';
+
+      updateMoMoForVowel(v);
+
+      // Tabs
+      document.getElementById('s1-tab-basic').className = `btn-3d px-4 py-2 rounded-2xl text-xs font-black ${state.s1Group === 'basic' ? 'btn-green' : 'btn-white'}`;
+      document.getElementById('s1-tab-compound').className = `btn-3d px-4 py-2 rounded-2xl text-xs font-black ${state.s1Group === 'compound' ? 'btn-pink' : 'btn-white'}`;
+
+      // Grid
+      const list = state.s1Group === 'basic' ? BASIC_VOWELS : COMP_VOWELS;
+      document.getElementById('s1-vowel-grid').innerHTML = list.map(item => {
+        const active = item === v;
+        const activeBtn = state.s1Group === 'basic' ? 'btn-green' : 'btn-pink';
+        return `
+          <button onclick="selectVowel('${item}', this)"
+            class="btn-3d py-3 rounded-2xl flex flex-col items-center justify-center ${active ? activeBtn : 'btn-white'}">
+            <span class="font-kr text-2xl sm:text-3xl leading-none">${item}</span>
+            <span class="text-[11px] font-black mt-1 ${active ? 'text-white/90' : 'text-slate-400'}">${VOWEL_ROMAN[item]}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Tricky Twins Quick-Battle Card
+      const twins = [['ㅓ','ㅗ'], ['ㅡ','ㅜ'], ['ㅐ','ㅔ']];
+      document.getElementById('s1-twins-grid').innerHTML = twins.map(([a, b]) => `
+        <div class="p-3 rounded-2xl bg-skybg border-2 border-slate-200 flex items-center justify-between gap-2">
+          <button onclick="selectVowel('${a}', this)"
+            class="btn-3d flex-1 py-2 rounded-xl flex flex-col items-center ${v === a ? 'btn-blue' : 'btn-white'}">
+            <span class="font-kr text-2xl leading-none">${a}</span>
+            <span class="text-[10px] font-black opacity-80">[${VOWEL_ROMAN[a]}]</span>
+          </button>
+          <span class="text-[11px] font-black text-duo-pink">VS</span>
+          <button onclick="selectVowel('${b}', this)"
+            class="btn-3d flex-1 py-2 rounded-xl flex flex-col items-center ${v === b ? 'btn-pink' : 'btn-white'}">
+            <span class="font-kr text-2xl leading-none">${b}</span>
+            <span class="text-[10px] font-black opacity-80">[${VOWEL_ROMAN[b]}]</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    /* =====================================================================
+       11. STEP 2: CONSONANTS — PURE 'ㅡ' SOUND + SYNESTHESIA
+       ===================================================================== */
+    function selectConsonant(c, btnEl) {
+      state.s2Cons = c;
+      const gIdx = TRIAD_LIST.findIndex(g => g.includes(c));
+      if (gIdx >= 0) state.s2TriadIdx = gIdx;
+      renderStep2();
+      triggerConsonantFeedback(c, 1.0);
+      awardXP(5, btnEl);
+    }
+
+    function selectTriadGroup(idx) {
+      state.s2TriadIdx = idx;
+      state.s2Cons = TRIAD_LIST[idx][0];
+      renderStep2();
+      triggerConsonantFeedback(state.s2Cons, 1.0);
+    }
+
+    function renderStep2() {
+      const t = T();
+      const c = state.s2Cons;
+      const isAsp = ASP_SET.has(c);
+      const isTense = TENSE_SET.has(c);
+      const isNasal = NASAL_SET.has(c);
+      const pureSyl = composeHangul(c, 'ㅡ', '');
+
+      // MoMo Hero Info
+      const badge = document.getElementById('momo-badge-tag');
+      const bigChar = document.getElementById('momo-big-char');
+      if (isAsp) {
+        badge.textContent = `💨 ${t.asp}`;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-black bg-duo-orangeLight text-duo-orangeDark border border-duo-orange/40';
+        bigChar.className = 'font-kr text-5xl sm:text-6xl text-duo-orange leading-none';
+        document.getElementById('momo-tip-text').textContent = t.cTips.asp;
+      } else if (isTense) {
+        badge.textContent = `⚡ ${t.tense}`;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-black bg-duo-redLight text-duo-redDark border border-duo-red/40';
+        bigChar.className = 'font-kr text-5xl sm:text-6xl text-duo-red leading-none';
+        document.getElementById('momo-tip-text').textContent = t.cTips.tense;
+      } else {
+        badge.textContent = `🫧 ${t.plain}`;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-black bg-duo-blueLight text-duo-blueDark border border-duo-blue/40';
+        bigChar.className = 'font-kr text-5xl sm:text-6xl text-duo-blue leading-none';
+        document.getElementById('momo-tip-text').textContent = c === 'ㅇ' ? t.cTips.ieung : (isNasal ? t.cTips.nasal : t.cTips.plain);
+      }
+
+      bigChar.textContent = c;
+      document.getElementById('momo-sound-pill').textContent = `🔊 [${pureSyl}]`;
+      document.getElementById('momo-ipa-badge').textContent = CONS_PHONETIC[c] || '';
+      document.getElementById('momo-cons-name-row').classList.remove('hidden');
+      document.getElementById('momo-cons-name-text').textContent = CONS_KOR_NAME[c] || c;
+
+      updateMoMoForConsonant(c);
+
+      // Basic 14 Grid
+      document.getElementById('s2-basic-grid').innerHTML = BASIC_CONS.map(item => {
+        const active = item === c;
+        const asp = ASP_SET.has(item);
+        const pure = composeHangul(item, 'ㅡ', '');
+        let cls = active
+          ? (asp ? 'btn-orange' : 'btn-blue')
+          : (asp ? 'bg-duo-orangeLight text-duo-orangeDark border-2 border-duo-orange/40 border-b-4' : 'bg-duo-blueLight text-duo-blueDark border-2 border-duo-blue/40 border-b-4');
+        return `
+          <button onclick="selectConsonant('${item}', this)"
+            class="btn-3d py-2 rounded-2xl flex flex-col items-center ${cls}">
+            <span class="font-kr text-xl sm:text-2xl leading-none">${item}</span>
+            <span class="font-krbold text-[10px] font-bold mt-0.5 opacity-90">[${pure}]</span>
+          </button>
+        `;
+      }).join('');
+
+      // Tense 5 Grid
+      document.getElementById('s2-tense-grid').innerHTML = TENSE_CONS.map(item => {
+        const active = item === c;
+        const pure = composeHangul(item, 'ㅡ', '');
+        const cls = active ? 'btn-red' : 'bg-duo-redLight text-duo-redDark border-2 border-duo-red/40 border-b-4';
+        return `
+          <button onclick="selectConsonant('${item}', this)"
+            class="btn-3d py-2 rounded-2xl flex flex-col items-center ${cls}">
+            <span class="font-kr text-xl sm:text-2xl leading-none">${item}</span>
+            <span class="font-krbold text-[10px] font-bold mt-0.5 opacity-90">[${pure}]</span>
+          </button>
+        `;
+      }).join('');
+
+      // 3-Way Power Meter
+      document.getElementById('s2-triad-selector').innerHTML = TRIAD_LIST.map((grp, idx) => `
+        <button onclick="selectTriadGroup(${idx})"
+          class="btn-3d px-2.5 py-1 rounded-xl font-kr text-sm ${idx === state.s2TriadIdx ? 'btn-purple' : 'btn-white'}">
+          ${grp[0]}
+        </button>
+      `).join('');
+
+      const activeTriad = TRIAD_LIST[state.s2TriadIdx];
+      const container = document.getElementById('s2-triad-cards');
+      container.className = activeTriad.length === 2 ? 'grid grid-cols-2 gap-2.5' : 'grid grid-cols-3 gap-2.5';
+
+      container.innerHTML = activeTriad.map(item => {
+        const isSel = item === c;
+        const pure = composeHangul(item, 'ㅡ', '');
+        const isA = ASP_SET.has(item);
+        const isT = TENSE_SET.has(item);
+        const lbl = isT ? `⚡ ${t.tense}` : isA ? `💨 ${t.asp}` : `🫧 ${t.plain}`;
+        const airBars = isT ? '⚡ ✕' : isA ? '💨 ●●●' : '💨 ●○○';
+        const activeCls = isT ? 'btn-red' : isA ? 'btn-orange' : 'btn-blue';
+        const idleCls = isT
+          ? 'bg-duo-redLight text-duo-redDark border-2 border-duo-red/30 border-b-4'
+          : isA
+          ? 'bg-duo-orangeLight text-duo-orangeDark border-2 border-duo-orange/30 border-b-4'
+          : 'bg-duo-blueLight text-duo-blueDark border-2 border-duo-blue/30 border-b-4';
+        const pillCls = isSel ? 'bg-white/25 text-white' : 'bg-white/85 text-slate-700';
+        return `
+          <button onclick="selectConsonant('${item}', this)"
+            class="btn-3d p-2.5 sm:p-3 rounded-2xl flex flex-col items-center gap-1 ${isSel ? activeCls : idleCls}">
+            <span class="text-[10px] font-black uppercase opacity-95 whitespace-nowrap">${lbl}</span>
+            <span class="font-kr text-3xl leading-none my-0.5">${item}</span>
+            <span class="px-2.5 py-0.5 rounded-xl font-kr text-sm font-bold ${pillCls}">🔊 [${pure}]</span>
+            <span class="text-[10px] font-black opacity-85 mt-0.5">${airBars}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* =====================================================================
+       12. STEP 3: JELLY FUSION LAB (C + V ONLY) + NEON TRACE
+       ===================================================================== */
+    function pickS3Cons(c, btnEl) {
+      state.s3Cho = c;
+      playSfx('pop');
+      speakConsonantPure(c, 1.0); // Pure 'ㅡ' sound!
+      renderStep3(false);
+    }
+
+    function pickS3Vowel(v, btnEl) {
+      state.s3Jung = v;
+      renderStep3(false);
+      triggerFusionAnimation(true, btnEl);
+    }
+
+    function triggerFusionAnimation(speakNow = true, anchorEl = null) {
+      playSfx('chime');
+      const orbLayer = document.getElementById('s3-orb-layer');
+      const bigChar = document.getElementById('s3-big-char');
+
+      // Spawn two colliding jelly orbs
+      orbLayer.innerHTML = `
+        <div class="orb-left w-14 h-14 rounded-full bg-duo-blue text-white font-kr text-2xl flex items-center justify-center shadow-lg border-4 border-white">${state.s3Cho}</div>
+        <div class="orb-right w-14 h-14 rounded-full bg-duo-pink text-white font-kr text-2xl flex items-center justify-center shadow-lg border-4 border-white">${state.s3Jung}</div>
+      `;
+
+      bigChar.style.opacity = '0';
+      setTimeout(() => {
+        orbLayer.innerHTML = `
+          <div class="text-4xl animate-ping opacity-75">✨</div>
+        `;
+        bigChar.style.opacity = '1';
+        bigChar.classList.remove('fusion-pop');
+        void bigChar.offsetWidth;
+        bigChar.classList.add('fusion-pop');
+        if (speakNow) speakS3(1.0);
+        awardXP(10, anchorEl || bigChar);
+        setTimeout(() => { orbLayer.innerHTML = ''; }, 380);
+      }, 340);
+    }
+
+    function speakS3(rate = 1.0) {
+      speakKorean(composeHangul(state.s3Cho, state.s3Jung, ''), rate);
+    }
+
+    function renderStep3() {
+      const t = T();
+      const syl = composeHangul(state.s3Cho, state.s3Jung, '');
+      const isVert = VERTICAL_VOWELS.has(state.s3Jung);
+
+      document.getElementById('s3-slot-c').textContent = state.s3Cho;
+      document.getElementById('s3-slot-c-sound').textContent = `[${composeHangul(state.s3Cho, 'ㅡ', '')}]`;
+      document.getElementById('s3-slot-v').textContent = state.s3Jung;
+      document.getElementById('s3-slot-v-sound').textContent = `[${composeHangul('ㅇ', state.s3Jung, '')}]`;
+      document.getElementById('s3-mini-res').textContent = syl;
+      document.getElementById('s3-big-char').textContent = syl;
+      document.getElementById('s3-roman').textContent = `[${(CHO_ROMAN[state.s3Cho] || '') + (VOWEL_ROMAN[state.s3Jung] || '')}]`;
+
+      const badge = document.getElementById('s3-layout-badge');
+      badge.textContent = isVert ? t.s3Vert : t.s3Horiz;
+      badge.className = isVert
+        ? 'px-3 py-1 rounded-full text-xs font-black bg-duo-orangeLight text-duo-orangeDark border border-duo-orange/40'
+        : 'px-3 py-1 rounded-full text-xs font-black bg-duo-purpleLight text-duo-purpleDark border border-duo-purple/40';
+
+      // Consonants Picker (Pure 'ㅡ' hint)
+      document.getElementById('s3-cons-grid').innerHTML = BASIC_CONS.map(c => `
+        <button onclick="pickS3Cons('${c}', this)"
+          class="btn-3d py-1.5 rounded-2xl flex flex-col items-center ${c === state.s3Cho ? 'btn-blue' : 'btn-white'}">
+          <span class="font-kr text-xl leading-none">${c}</span>
+          <span class="font-krbold text-[10px] font-bold mt-0.5 ${c === state.s3Cho ? 'text-white/90' : 'text-slate-400'}">${composeHangul(c, 'ㅡ', '')}</span>
+        </button>
+      `).join('');
+
+      // Vowels Picker (Basic 10)
+      document.getElementById('s3-vowel-grid').innerHTML = BASIC_VOWELS.map(v => `
+        <button onclick="pickS3Vowel('${v}', this)"
+          class="btn-3d py-2 rounded-2xl flex flex-col items-center ${v === state.s3Jung ? 'btn-pink' : 'btn-white'}">
+          <span class="font-kr text-xl leading-none">${v}</span>
+          <span class="text-[9px] font-black mt-0.5 ${v === state.s3Jung ? 'text-white/90' : 'text-slate-400'}">${VERTICAL_VOWELS.has(v) ? '↕' : '↔'}</span>
+        </button>
+      `).join('');
+
+      // Real Word Discovery Badges
+      document.getElementById('s3-real-words').innerHTML = S3_REAL_WORDS.map(item => `
+        <div class="p-3.5 rounded-2xl bg-skybg border-2 border-slate-200 flex items-center justify-between gap-2 hover:border-duo-green transition">
+          <button onclick="playSfx('pop'); speakKorean('${item.word}', 0.95); awardXP(5, this);" class="flex items-center gap-3 text-left group">
+            <span class="text-3xl group-hover:scale-110 transition-transform">${item.emoji}</span>
+            <div>
+              <div class="font-kr text-xl text-slate-800 leading-tight">${item.word} <span class="font-sans text-[11px] font-bold text-slate-400">[${item.roman}]</span></div>
+              <div class="text-xs font-extrabold text-duo-greenDark">${t.words[item.word] || item.word}</div>
+            </div>
+          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="playSfx('pop'); speakKorean('${item.word}', 0.95)" class="btn-3d btn-green w-8 h-8 rounded-xl text-xs flex items-center justify-center" title="Listen">🔊</button>
+            <a href="${getNiklUrl(item.word)}" target="_blank" rel="noopener noreferrer" class="btn-3d btn-white px-2 py-1.5 rounded-xl text-[10px] font-black text-duo-blueDark">📘 NIKL</a>
+            <a href="${getNaverUrl(item.word)}" target="_blank" rel="noopener noreferrer" class="btn-3d btn-white px-2 py-1.5 rounded-xl text-[10px] font-black text-duo-greenDark">📗 Naver</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Neon Rainbow Tracing Canvas
+    let neonCtx = null, isNeonDrawing = false, neonHue = 100;
+    function toggleNeonTrace() {
+      state.neonTraceOn = !state.neonTraceOn;
+      playSfx('pop');
+      const canvas = document.getElementById('neon-canvas');
+      const clearBtn = document.getElementById('btn-clear-neon');
+      const grid = document.getElementById('s3-trace-grid');
+      const bigChar = document.getElementById('s3-big-char');
+      const btn = document.getElementById('btn-neon-trace');
+
+      if (state.neonTraceOn) {
+        canvas.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+        grid.classList.remove('hidden');
+        bigChar.classList.add('opacity-20');
+        btn.className = 'btn-3d btn-green px-3 py-1.5 rounded-2xl text-xs font-black';
+        resizeNeonCanvas();
+      } else {
+        canvas.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        grid.classList.add('hidden');
+        bigChar.classList.remove('opacity-20');
+        btn.className = 'btn-3d btn-white px-3 py-1.5 rounded-2xl text-xs font-black';
+      }
+    }
+
+    function resizeNeonCanvas() {
+      const canvas = document.getElementById('neon-canvas');
+      const stage = document.getElementById('s3-stage');
+      if (!canvas || !stage) return;
+      const r = stage.getBoundingClientRect();
+      canvas.width = r.width || 300;
+      canvas.height = r.height || 224;
+      neonCtx = canvas.getContext('2d');
+      neonCtx.lineCap = 'round';
+      neonCtx.lineJoin = 'round';
+    }
+
+    function clearNeonCanvas() {
+      playSfx('pop');
+      const canvas = document.getElementById('neon-canvas');
+      if (neonCtx && canvas) neonCtx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function setupNeonTracingEvents() {
+      const canvas = document.getElementById('neon-canvas');
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+      };
+      const start = (e) => {
+        if (!state.neonTraceOn) return;
+        e.preventDefault();
+        isNeonDrawing = true;
+        const p = getPos(e);
+        neonCtx.beginPath();
+        neonCtx.moveTo(p.x, p.y);
+      };
+      const move = (e) => {
+        if (!isNeonDrawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        neonHue = (neonHue + 3) % 360;
+        neonCtx.strokeStyle = `hsl(${neonHue}, 92%, 52%)`;
+        neonCtx.shadowColor = `hsl(${neonHue}, 95%, 55%)`;
+        neonCtx.shadowBlur = 10;
+        neonCtx.lineWidth = 10;
+        neonCtx.lineTo(p.x, p.y);
+        neonCtx.stroke();
+        neonCtx.beginPath();
+        neonCtx.moveTo(p.x, p.y);
+      };
+      const end = () => { isNeonDrawing = false; };
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+
+    /* =====================================================================
+       13. STEP 4: BATCHIM MAGNET & 7-SOUND PORTAL
+       ===================================================================== */
+    function getPortalForBatchim(b) {
+      return BATCHIM_PORTALS.find(p => p.members.includes(b)) || BATCHIM_PORTALS[0];
+    }
+
+    function pickS4(part, val, btnEl) {
+      if (part === 'c') state.s4Cho = val;
+      if (part === 'v') state.s4Jung = val;
+      if (part === 'b') {
+        state.s4Jong = val;
+        state.s4PortalRep = getPortalForBatchim(val).rep;
+      }
+      playSfx(part === 'b' ? 'boing' : 'pop');
+      renderStep4(part === 'b');
+      speakS4(1.0);
+      if (part === 'b') awardXP(10, btnEl);
+    }
+
+    function selectPortal(rep, btnEl) {
+      state.s4PortalRep = rep;
+      const portal = BATCHIM_PORTALS.find(p => p.rep === rep);
+      if (portal) {
+        state.s4Jong = portal.members[0];
+        playSfx('chime');
+        renderStep4(true);
+        speakKorean(portal.exWord, 0.95);
+        awardXP(5, btnEl);
+      }
+    }
+
+    function speakS4(rate = 1.0) {
+      speakKorean(composeHangul(state.s4Cho, state.s4Jung, state.s4Jong), rate);
+    }
+
+    function speakS4Example() {
+      const portal = BATCHIM_PORTALS.find(p => p.rep === state.s4PortalRep) || BATCHIM_PORTALS[0];
+      playSfx('pop');
+      speakKorean(portal.exWord, 0.9);
+    }
+
+    function renderStep4(snapAnim = false) {
+      const t = T();
+      const syl = composeHangul(state.s4Cho, state.s4Jung, state.s4Jong);
+      const portal = getPortalForBatchim(state.s4Jong);
+
+      document.getElementById('s4-slot-c').textContent = state.s4Cho;
+      document.getElementById('s4-slot-v').textContent = state.s4Jung;
+      const slotB = document.getElementById('s4-slot-b');
+      slotB.textContent = state.s4Jong;
+      if (snapAnim) {
+        slotB.classList.remove('magnet-snap');
+        void slotB.offsetWidth;
+        slotB.classList.add('magnet-snap');
+      }
+
+      document.getElementById('s4-big-char').textContent = syl;
+      document.getElementById('s4-roman').textContent = `[${(CHO_ROMAN[state.s4Cho] || '') + (VOWEL_ROMAN[state.s4Jung] || '') + portal.roman}]`;
+      document.getElementById('s4-rep-pill').textContent = `🌀 Portal: [${portal.rep}]`;
+      document.getElementById('s4-sound-rule').textContent = `${state.s4Jong} → Portal [${portal.rep}]`;
+
+      // Base C & V Pickers
+      document.getElementById('s4-cons-row').innerHTML = ['ㄱ','ㄴ','ㄷ','ㅁ','ㅂ','ㅅ','ㅇ','ㅎ'].map(c => `
+        <button onclick="pickS4('c','${c}', this)"
+          class="btn-3d w-9 h-9 rounded-xl font-kr text-lg ${c === state.s4Cho ? 'btn-blue' : 'btn-white'}">${c}</button>
+      `).join('');
+
+      document.getElementById('s4-vowel-row').innerHTML = ['ㅏ','ㅓ','ㅗ','ㅜ','ㅡ','ㅣ'].map(v => `
+        <button onclick="pickS4('v','${v}', this)"
+          class="btn-3d w-9 h-9 rounded-xl font-kr text-lg ${v === state.s4Jung ? 'btn-pink' : 'btn-white'}">${v}</button>
+      `).join('');
+
+      // 27 Batchims
+      document.getElementById('s4-batchim-grid').innerHTML = JONGSEONG.slice(1).map(b => {
+        const active = b === state.s4Jong;
+        return `
+          <button onclick="pickS4('b','${b}', this)"
+            class="btn-3d py-1.5 rounded-xl font-kr text-lg ${active ? 'btn-yellow' : 'btn-white'}">${b}</button>
+        `;
+      }).join('');
+
+      // 7 Glowing Sound Portals
+      document.getElementById('s4-portal-cards').innerHTML = BATCHIM_PORTALS.map(p => {
+        const active = p.rep === state.s4PortalRep;
+        return `
+          <button onclick="selectPortal('${p.rep}', this)"
+            class="btn-3d p-3 rounded-2xl text-left flex flex-col justify-between ${active ? `${p.color} portal-pulse` : `${p.bg} border-2 ${p.border}/40 border-b-4 text-slate-800`}">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-kr text-3xl leading-none">[${p.rep}]</span>
+              <span class="text-[11px] font-black opacity-85">/${p.roman}/</span>
+            </div>
+            <div class="font-krbold text-[11px] font-bold mt-2 opacity-90 leading-snug">${p.members.join(' · ')}</div>
+          </button>
+        `;
+      }).join('');
+
+      // Spotlight Card
+      const sp = BATCHIM_PORTALS.find(p => p.rep === state.s4PortalRep) || BATCHIM_PORTALS[0];
+      document.getElementById('s4-ex-rep').textContent = sp.rep;
+      document.getElementById('s4-ex-word').textContent = sp.exWord;
+      document.getElementById('s4-ex-pron').textContent = `[${sp.exPron}]`;
+      document.getElementById('s4-ex-meaning').textContent = t.words[sp.exWord] || sp.exWord;
+      document.getElementById('s4-ex-rule').textContent = `${sp.members.join(', ')}  →  [${sp.rep}] ${sp.extra ? ' · ' + sp.extra : ''}`;
+      document.getElementById('s4-ex-nikl').href = getNiklUrl(sp.exWord);
+      document.getElementById('s4-ex-naver').href = getNaverUrl(sp.exWord);
+    }
+
+    /* =====================================================================
+       14. STEP 5: LIAISON TRAMPOLINE JUMP!
+       ===================================================================== */
+    function computeLiaison(word) {
+      const chars = Array.from(word).map(ch => ({ raw: ch, parts: decomposeHangul(ch) }));
+      const jumps = [];
+      const out = chars.map(c => c.parts ? { ...c.parts } : null);
+
+      for (let i = 0; i < out.length - 1; i++) {
+        const curr = out[i];
+        const next = out[i + 1];
+        if (!curr || !next) continue;
+        if (curr.jong && curr.jong !== 'ㅇ' && next.cho === 'ㅇ') {
+          let stay = '';
+          let move = curr.jong;
+          if (DOUBLE_BATCHIM_SPLIT[curr.jong]) {
+            [stay, move] = DOUBLE_BATCHIM_SPLIT[curr.jong];
+          }
+          if (move === 'ㅎ') {
+            curr.jong = stay;
+            continue;
+          }
+          if (CHOSEONG.includes(move)) {
+            curr.jong = stay;
+            next.cho = move;
+            jumps.push({ fromIdx: i, toIdx: i + 1, movingJamo: move, stayJong: stay });
+          }
+        }
+      }
+
+      const pronounced = out.map((p, idx) => p ? composeHangul(p.cho, p.jung, p.jong) : chars[idx].raw).join('');
+      return { chars, out, jumps, pronounced };
+    }
+
+    function selectLiaisonWord(word, autoJump = true) {
+      state.s5Word = word;
+      state.s5Animating = false;
+      renderStep5();
+      if (autoJump) setTimeout(playTrampolineJump, 120);
+    }
+
+    function handleCustomLiaison(e) {
+      e.preventDefault();
+      const val = document.getElementById('s5-custom-input').value.trim();
+      const chars = Array.from(val);
+      if (chars.length < 2 || chars.length > 4 || !chars.every(ch => decomposeHangul(ch))) {
+        showToast(T().s5Invalid, 'warning');
+        return;
+      }
+      selectLiaisonWord(val, true);
+    }
+
+    function speakLiaison(rate = 1.0) {
+      speakKorean(state.s5Word, rate);
+    }
+
+    function renderStep5() {
+      const t = T();
+      const word = state.s5Word;
+      const data = computeLiaison(word);
+
+      // Presets
+      document.getElementById('s5-presets').innerHTML = LIAISON_PRESETS.map(w => `
+        <button onclick="selectLiaisonWord('${w}', true)"
+          class="btn-3d px-3.5 py-2 rounded-2xl font-kr text-base ${w === word ? 'btn-orange' : 'btn-white'}">${w}</button>
+      `).join('');
+
+      // Clear arc & flying layer
+      document.getElementById('s5-arc-svg').innerHTML = '';
+      document.getElementById('s5-fly-layer').innerHTML = '';
+
+      // Render Chunky Colorful Syllable Cards
+      const cardAccents = ['border-duo-blue', 'border-duo-pink', 'border-duo-purple', 'border-duo-green'];
+      document.getElementById('s5-cards-row').innerHTML = data.chars.map((item, idx) => {
+        const p = item.parts;
+        const isSource = data.jumps.some(j => j.fromIdx === idx);
+        const isTarget = data.jumps.some(j => j.toIdx === idx);
+        return `
+          <div id="s5-card-${idx}" class="relative w-28 sm:w-32 bg-white rounded-3xl border-2 border-b-[5px] ${cardAccents[idx % 4]} p-3.5 flex flex-col items-center shadow-xs transition-transform">
+            <span class="text-[10px] font-black text-slate-400 mb-1">#${idx + 1}</span>
+            <div id="s5-syl-${idx}" class="font-kr text-5xl sm:text-6xl text-slate-800 leading-none my-1">${item.raw}</div>
+            <div class="mt-2.5 flex items-center gap-1.5">
+              <span id="s5-cho-${idx}" class="w-8 h-8 rounded-xl font-kr text-base flex items-center justify-center ${
+                isTarget ? 'bg-duo-pinkLight text-duo-pinkDark border-2 border-dashed border-duo-pink' : 'bg-slate-100 text-slate-600'
+              }">${p.cho}</span>
+              <span class="w-8 h-8 rounded-xl bg-duo-greenLight text-duo-greenDark font-kr text-base flex items-center justify-center">${p.jung}</span>
+              ${p.jong ? `
+                <span id="s5-jong-${idx}" class="w-8 h-8 rounded-xl font-kr text-base flex items-center justify-center ${
+                  isSource ? 'bg-duo-yellow text-amber-950 border-2 border-duo-yellowDark shadow-xs' : 'bg-slate-100 text-slate-600'
+                }">${p.jong}</span>
+              ` : ''}
+            </div>
+            ${isSource ? `<div class="mt-1.5 w-12 h-1.5 rounded-full bg-duo-orange/80" title="Trampoline"></div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('s5-orig-word').textContent = word;
+      document.getElementById('s5-pron-word').textContent = `[${data.pronounced}]`;
+      document.getElementById('s5-meaning-badge').textContent = t.words[word] || 'Custom Word';
+      document.getElementById('s5-nikl-link').href = getNiklUrl(word);
+      document.getElementById('s5-naver-link').href = getNaverUrl(word);
+    }
+
+    function playTrampolineJump() {
+      if (state.s5Animating) return;
+      renderStep5();
+
+      const data = computeLiaison(state.s5Word);
+      if (data.jumps.length === 0) {
+        playSfx('pop');
+        speakKorean(state.s5Word, 0.9);
+        showToast(T().s5NoLiaison, 'info');
+        return;
+      }
+
+      state.s5Animating = true;
+      const stage = document.getElementById('s5-stage-wrap');
+      const arcSvg = document.getElementById('s5-arc-svg');
+      const flyLayer = document.getElementById('s5-fly-layer');
+      const stageRect = stage.getBoundingClientRect();
+
+      data.jumps.forEach((jump, jIdx) => {
+        const srcEl = document.getElementById(`s5-jong-${jump.fromIdx}`);
+        const dstEl = document.getElementById(`s5-cho-${jump.toIdx}`);
+        if (!srcEl || !dstEl) return;
+
+        const r1 = srcEl.getBoundingClientRect();
+        const r2 = dstEl.getBoundingClientRect();
+        const sx = r1.left - stageRect.left + r1.width / 2;
+        const sy = r1.top - stageRect.top + r1.height / 2;
+        const ex = r2.left - stageRect.left + r2.width / 2;
+        const ey = r2.top - stageRect.top + r2.height / 2;
+        const cx = (sx + ex) / 2;
+        const cy = Math.min(sy, ey) - 95;
+
+        // Draw dashed glowing arc
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${sx} ${sy} Q ${cx} ${cy} ${ex} ${ey}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#FF9600');
+        path.setAttribute('stroke-width', '4');
+        path.setAttribute('stroke-dasharray', '8 6');
+        path.setAttribute('stroke-linecap', 'round');
+        arcSvg.appendChild(path);
+
+        // Squash source card like a trampoline!
+        const srcCard = document.getElementById(`s5-card-${jump.fromIdx}`);
+        srcCard.style.transform = 'scale(1.06, 0.92)';
+        setTimeout(() => { srcCard.style.transform = 'scale(1)'; }, 180);
+
+        playSfx('jump');
+
+        // Flying Batchim Ball
+        const ball = document.createElement('div');
+        ball.textContent = jump.movingJamo;
+        ball.className = 'absolute w-11 h-11 -ml-5.5 -mt-5.5 rounded-2xl bg-duo-yellow border-2 border-b-4 border-duo-yellowDark text-amber-950 font-kr text-2xl flex items-center justify-center shadow-lg';
+        ball.style.left = `${sx}px`;
+        ball.style.top = `${sy}px`;
+        flyLayer.appendChild(ball);
+
+        srcEl.style.opacity = '0.2';
+
+        const duration = 720;
+        const startTime = performance.now() + jIdx * 160;
+
+        function stepAnim(now) {
+          const elapsed = now - startTime;
+          if (elapsed < 0) { requestAnimationFrame(stepAnim); return; }
+          const t = Math.min(1, elapsed / duration);
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+          // Quadratic Bezier curve
+          const x = (1 - ease) * (1 - ease) * sx + 2 * (1 - ease) * ease * cx + ease * ease * ex;
+          const y = (1 - ease) * (1 - ease) * sy + 2 * (1 - ease) * ease * cy + ease * ease * ey;
+          const scale = 1 + Math.sin(ease * Math.PI) * 0.35;
+
+          ball.style.left = `${x - 22}px`;
+          ball.style.top = `${y - 22}px`;
+          ball.style.transform = `scale(${scale})`;
+
+          if (t < 1) {
+            requestAnimationFrame(stepAnim);
+          } else {
+            // BONK silent 'ㅇ' away in a puff of sparkles!
+            playSfx('chime');
+            dstEl.classList.add('bonk-out');
+
+            const spark = document.createElement('div');
+            spark.textContent = '💥✨';
+            spark.style.left = `${ex - 20}px`;
+            spark.style.top = `${ey - 24}px`;
+            spark.className = 'absolute text-2xl animate-ping pointer-events-none';
+            flyLayer.appendChild(spark);
+
+            setTimeout(() => {
+              ball.remove();
+              spark.remove();
+              // Update transformed syllables!
+              const sFrom = document.getElementById(`s5-syl-${jump.fromIdx}`);
+              const sTo = document.getElementById(`s5-syl-${jump.toIdx}`);
+              const pFrom = data.out[jump.fromIdx];
+              const pTo = data.out[jump.toIdx];
+              sFrom.textContent = composeHangul(pFrom.cho, pFrom.jung, pFrom.jong);
+              sTo.textContent = composeHangul(pTo.cho, pTo.jung, pTo.jong);
+              sTo.classList.add('text-duo-greenDark', 'fusion-pop');
+
+              dstEl.classList.remove('bonk-out');
+              dstEl.textContent = jump.movingJamo;
+              dstEl.className = 'w-8 h-8 rounded-xl bg-duo-green text-white font-kr text-base flex items-center justify-center shadow-xs';
+              if (jump.stayJong) {
+                srcEl.textContent = jump.stayJong;
+                srcEl.style.opacity = '1';
+              } else {
+                srcEl.style.display = 'none';
+              }
+
+              if (jIdx === data.jumps.length - 1) {
+                speakKorean(state.s5Word, 0.9);
+                awardXP(15, sTo);
+                state.s5Animating = false;
+              }
+            }, 220);
+          }
+        }
+        requestAnimationFrame(stepAnim);
+      });
+    }
+
+    /* =====================================================================
+       15. TOAST HELPER (NO alert() EVER)
+       ===================================================================== */
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      const cls = type === 'warning'
+        ? 'bg-duo-orange text-white border-duo-orangeDark'
+        : 'bg-slate-800 text-white border-slate-900';
+      div.className = `px-4 py-2.5 rounded-2xl border-b-4 text-xs sm:text-sm font-black shadow-lg ${cls}`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => div.remove(), 2600);
+    }
+
+    /* =====================================================================
+       16. INITIALIZATION
+       ===================================================================== */
+    window.addEventListener('resize', () => {
+      if (state.step === 1 || state.step === 2) initParticleCanvas();
+      if (state.step === 3 && state.neonTraceOn) resizeNeonCanvas();
+    });
+
+    window.onload = function () {
+      setupNeonTracingEvents();
+      applyTranslations();
+      renderCurrentStep();
+      setTimeout(initParticleCanvas, 60);
+    };
+  </script>
+</body>
+</html>
